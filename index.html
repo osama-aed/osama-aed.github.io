@@ -86,6 +86,7 @@
   }
   .field{margin-bottom:16px}
   .optional{color:var(--muted);font-weight:400;font-size:13px}
+  .mini{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
   button{
     width:100%;
     border:0;
@@ -134,8 +135,9 @@
         </div>
 
         <div class="field">
-          <label for="n">اسمك <span class="optional">(اختياري)</span></label>
-          <input type="text" id="n" name="name" autocomplete="name" placeholder="اسمك أو إيميلك لو تحب أرد عليك">
+          <label for="n">اسمك أو رقمك <span class="optional">(اختياري)</span></label>
+          <input type="text" id="n" name="name" autocomplete="off" placeholder="مثال: أحمد — 01012345678">
+          <p class="mini">مش لازم تكتبه، بس لو عايز رد سيب اسمك أو رقمك هنا.</p>
         </div>
 
         <button type="submit">ابعت السؤال</button>
