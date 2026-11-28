@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أسامة أحمد | اسألني سؤال</title>
+<meta name="description" content="صفحة أسامة أحمد. اكتب سؤالك وأنا هرد عليك.">
+<meta property="og:title" content="أسامة أحمد | اسألني سؤال">
+<meta property="og:description" content="اكتب سؤالك وأنا هرد عليك.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --paper:#faf7f2;
+    --ink:#1c1917;
+    --muted:#6b6357;
+    --line:#e3dbcd;
+    --accent:#9a5b2d;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(circle at 15% -10%, #f3e6d4 0%, transparent 55%),
+      radial-gradient(circle at 110% 110%, #efe3d2 0%, transparent 50%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,system-ui,-apple-system,sans-serif;
+    line-height:1.7;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px 18px 40px;
+  }
+  .wrap{width:100%;max-width:560px}
+  .brand{margin-bottom:24px}
+  .brand .rule{display:block;width:44px;height:4px;border-radius:4px;background:linear-gradient(90deg,#b9763f,#8a4b22);margin-bottom:16px}
+  .brand h1{font-size:34px;line-height:1.25;margin:0;letter-spacing:-.4px}
+  .brand p{margin:6px 0 0;color:var(--muted);font-size:15px}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:26px 22px;
+    box-shadow:0 18px 40px -28px rgba(60,40,20,.45);
+  }
+  .card h2{margin:0 0 6px;font-size:20px}
+  .card .hint{margin:0 0 20px;color:var(--muted);font-size:14.5px}
+  label{display:block;font-size:14px;font-weight:600;margin:0 0 7px}
+  textarea,input[type=text]{
+    width:100%;
+    border:1px solid var(--line);
+    background:#fdfbf8;
+    border-radius:12px;
+    padding:12px 14px;
+    font:inherit;
+    color:var(--ink);
+    outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  textarea{min-height:130px;resize:vertical}
+  textarea:focus,input[type=text]:focus{
+    border-color:#c9a07a;
+    box-shadow:0 0 0 3px rgba(154,91,45,.12);
+    background:#fff;
+  }
+  .field{margin-bottom:16px}
+  .optional{color:var(--muted);font-weight:400;font-size:13px}
+  button{
+    width:100%;
+    border:0;
+    border-radius:12px;
+    background:linear-gradient(145deg,#a8642f,#8a4b22);
+    color:#fff;
+    font:inherit;
+    font-weight:700;
+    font-size:16px;
+    padding:13px 18px;
+    cursor:pointer;
+    transition:transform .12s, box-shadow .15s;
+    box-shadow:0 10px 22px -12px rgba(138,75,34,.8);
+  }
+  button:hover{transform:translateY(-1px)}
+  button:active{transform:translateY(0)}
+  .hp{position:absolute;left:-9999px}
+  footer{
+    margin-top:18px;text-align:center;color:var(--muted);font-size:13px;
+  }
+  @media (max-width:420px){
+    .brand h1{font-size:29px}
+    .card{padding:22px 18px}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <span class="rule" aria-hidden="true"></span>
+      <h1>أسامة أحمد</h1>
+      <p>اسألني أي سؤال</p>
+    </div>
+
+    <main class="card">
+      <h2>عندك سؤال؟</h2>
+      <p class="hint">اكتبه هنا وأنا هيوصلني على طول، وهرد عليك.</p>
+
+      <form name="ask" method="POST" action="https://formsubmit.co/l57l77@mail.instinct.com">
+        <input type="hidden" name="_subject" value="سؤال جديد من صفحة أسامة">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="__THANKS__">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="field">
+          <label for="q">سؤالك</label>
+          <textarea id="q" name="question" required placeholder="اكتب سؤالك هنا..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="n">اسمك <span class="optional">(اختياري)</span></label>
+          <input type="text" id="n" name="name" autocomplete="name" placeholder="اسمك أو إيميلك لو تحب أرد عليك">
+        </div>
+
+        <button type="submit">ابعت السؤال</button>
+      </form>
+    </main>
+
+    <footer>أسامة أحمد &middot; كل الأسئلة بتوصلني على إيميلي</footer>
+  </div>
+</body>
+</html>
