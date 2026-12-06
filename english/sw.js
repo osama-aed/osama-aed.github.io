@@ -1,4 +1,4 @@
-var CACHE = 'english-336dd47a7a';
+var CACHE = 'english-ed69be1aae';
 var ASSETS = ['./', './index.html'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
