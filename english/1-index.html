@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f7a5a">
+<title>انجليزي — تعلّم إنجليزي كل يوم</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --ink:#16211c; --muted:#66786f; --line:#e3e8e5;
+  --accent:#0f7a5a; --accent-soft:#e6f3ee; --warn:#b4560c; --bad:#b23b3b; --gold:#c98a12;
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Kufi Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  font-size:17px; line-height:1.6; padding-bottom:84px;
+}
+header{
+  position:sticky; top:0; z-index:20; background:var(--accent); color:#fff;
+  padding:12px 16px 10px; box-shadow:0 2px 10px rgba(15,122,90,.25);
+}
+.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hdr-title{font-size:22px;font-weight:800;letter-spacing:.5px}
+.hdr-sub{font-size:12px;opacity:.9;margin-top:2px}
+.chip{
+  background:rgba(255,255,255,.18); border-radius:999px; padding:6px 12px;
+  font-size:14px; font-weight:700; white-space:nowrap;
+}
+main{padding:14px 14px 10px; max-width:640px; margin:0 auto}
+.card{
+  background:var(--card); border-radius:var(--radius); padding:16px;
+  box-shadow:0 1px 3px rgba(16,32,26,.07); margin-bottom:12px; border:1px solid var(--line);
+}
+h2{font-size:19px; margin:0 0 6px}
+h3{font-size:17px; margin:0 0 6px}
+p{margin:0 0 10px}
+.muted{color:var(--muted); font-size:14px}
+.en{direction:ltr; text-align:left; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+button{font-family:inherit; font-size:17px}
+.btn{
+  display:block; width:100%; padding:15px 16px; border-radius:14px; border:0;
+  background:var(--accent); color:#fff; font-weight:800; font-size:17px; margin-top:10px;
+  cursor:pointer;
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--accent-soft); color:var(--accent); border:1px solid #cfe6dd}
+.btn.plain{background:#fff; color:var(--ink); border:1px solid var(--line)}
+.btn.small{padding:10px 12px; font-size:15px; width:auto; display:inline-block; margin:4px 4px 0 0}
+.btn:disabled{opacity:.45}
+.row{display:flex; gap:8px; flex-wrap:wrap}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px}
+nav{
+  position:fixed; bottom:0; right:0; left:0; z-index:30; background:#fff;
+  border-top:1px solid var(--line); display:flex; padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+nav button{
+  flex:1; border:0; background:none; padding:6px 2px; font-size:12px; font-weight:700;
+  color:var(--muted); display:flex; flex-direction:column; align-items:center; gap:2px;
+}
+nav button .ic{font-size:20px; line-height:1}
+nav button.on{color:var(--accent)}
+.pill{display:inline-block; background:var(--accent-soft); color:var(--accent); border-radius:999px; padding:3px 10px; font-size:13px; font-weight:700}
+.pill.gold{background:#fdf3dd; color:var(--gold)}
+.pill.bad{background:#fbeaea; color:var(--bad)}
+.progress{height:10px; background:#e9eeeb; border-radius:999px; overflow:hidden; margin:8px 0}
+.progress > i{display:block; height:100%; background:var(--accent); border-radius:999px; transition:width .3s}
+.lvl-row{display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--line)}
+.lvl-row:last-child{border-bottom:0}
+.lvl-badge{
+  width:52px; height:52px; border-radius:14px; background:var(--accent-soft); color:var(--accent);
+  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; flex:none;
+}
+.lvl-badge.locked{background:#eef1ef; color:#9aa8a0}
+.unit-item{
+  display:flex; align-items:center; gap:10px; padding:12px 0; border-bottom:1px solid var(--line);
+  cursor:pointer;
+}
+.unit-item:last-child{border-bottom:0}
+.unit-num{width:30px; height:30px; border-radius:9px; background:#eef1ef; color:var(--muted); display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex:none}
+.unit-item.done .unit-num{background:var(--accent); color:#fff}
+.vocab-card{background:#fbfcfb; border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px}
+.vocab-en{font-size:21px; font-weight:800; direction:ltr; text-align:left}
+.vocab-ar{font-size:16px; color:var(--accent); font-weight:700; margin-top:2px}
+.vocab-ex{font-size:15px; color:#3c4a43; margin-top:6px; direction:ltr; text-align:left; font-style:italic}
+.opt{
+  display:block; width:100%; text-align:right; padding:14px; border-radius:12px; border:1.5px solid var(--line);
+  background:#fff; margin-bottom:8px; font-size:16px; cursor:pointer;
+}
+.opt.pick{border-color:var(--accent); background:var(--accent-soft)}
+.opt.right{border-color:#2f9e6f; background:#e8f7ef}
+.opt.wrong{border-color:var(--bad); background:#fbeaea}
+.opt .en{display:block; direction:ltr; text-align:left}
+textarea{
+  width:100%; min-height:110px; border-radius:12px; border:1.5px solid var(--line); padding:12px;
+  font-family:inherit; font-size:16px; direction:ltr; text-align:left; background:#fff; color:var(--ink);
+}
+.hidden{display:none !important}
+.streak-dots{display:flex; gap:6px; margin-top:8px}
+.streak-dots i{width:100%; height:8px; border-radius:99px; background:#e9eeeb}
+.streak-dots i.on{background:var(--accent)}
+.toast{
+  position:fixed; bottom:96px; right:50%; transform:translateX(50%); background:#16211c; color:#fff;
+  padding:12px 18px; border-radius:12px; font-size:15px; z-index:60; opacity:0; pointer-events:none;
+  transition:opacity .25s; max-width:90%;
+}
+.toast.show{opacity:.96}
+.speak{
+  display:inline-flex; align-items:center; gap:6px; background:var(--accent-soft); color:var(--accent);
+  border:0; border-radius:999px; padding:8px 14px; font-weight:800; font-size:14px; cursor:pointer; margin-top:8px;
+}
+.qa{border-top:1px dashed var(--line); padding-top:10px; margin-top:10px}
+.qa:first-child{border-top:0; padding-top:0; margin-top:0}
+.q{font-weight:700; margin-bottom:8px}
+.tag{font-size:12px; color:var(--muted)}
+.step-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
+.step-head .step-no{font-size:13px; color:var(--muted); font-weight:700}
+.back{background:none;border:0;color:var(--accent);font-weight:800;font-size:15px;padding:6px 0;cursor:pointer}
+.model-answer{background:#f7faf8; border:1px solid #cfe6dd; border-radius:12px; padding:12px; margin-top:10px; direction:ltr; text-align:left}
+.speak-line{background:#fbfcfb; border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:8px; direction:ltr; text-align:left}
+.checkline{font-size:14px; color:var(--muted); margin-top:10px}
+.stat{text-align:center; padding:10px}
+.stat b{display:block; font-size:26px; color:var(--accent)}
+.stat span{font-size:13px; color:var(--muted)}
+.word-item{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 0; border-bottom:1px solid var(--line)}
+.word-item:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-row">
+    <div>
+      <div class="hdr-title">انجليزي</div>
+      <div class="hdr-sub">نص ساعة كل يوم · من A1 لـ C2</div>
+    </div>
+    <div class="chip" id="hdrChip">🔥 0</div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<nav id="nav">
+  <button data-go="today" class="on"><span class="ic">📅</span>النهاردة</button>
+  <button data-go="levels"><span class="ic">📚</span>المستويات</button>
+  <button data-go="review"><span class="ic">🔁</span>المراجعة</button>
+  <button data-go="progress"><span class="ic">📈</span>تقدمي</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var LEVELS = [];
+LEVELS.push({
+id:'A1', ar:'مبتدئ', desc:'أساسيات: تعرّف بنفسك، أرقام، وقت، حياة يومية، جمل قصيرة.',
+units:[
+{
+title:'Hello! Introducing yourself', titleAr:'التحيات والتعريف بالنفس',
+vocab:[
+{en:'hello',ar:'أهلاً / مرحباً',ex:'Hello, my name is Osama.'},
+{en:'name',ar:'اسم',ex:'My name is Sara.'},
+{en:'from',ar:'من (بلد/مكان)',ex:'I am from Egypt.'},
+{en:'student',ar:'طالب',ex:'I am a student at Suez University.'},
+{en:'work',ar:'يعمل / عمل',ex:'I work in a call center.'},
+{en:'live',ar:'يعيش / يسكن',ex:'I live in Edku.'},
+{en:'nice to meet you',ar:'تشرّفت بمعرفتك',ex:'Nice to meet you, Ahmed.'},
+{en:'how are you',ar:'إزيك / كيف حالك',ex:'Hi Mona, how are you?'},
+{en:'fine, thanks',ar:'بخير، شكراً',ex:"I'm fine, thanks."},
+{en:'good morning',ar:'صباح الخير',ex:'Good morning, sir.'}
+],
+grammar:{title:'Verb to be: am / is / are', ar:'فعل الكينونة am / is / are معناه "يكون". بنستخدمه للتعريف والحالة. مع I بنقول am، مع he/she/it بنقول is، ومع you/we/they بنقول are. الاختصار: I\'m, he\'s, they\'re.',
+examples:['I am a student. → I\'m a student.','She is from Cairo. → She\'s from Cairo.','They are my friends. → They\'re my friends.'],
+tip:'السؤال بيبدأ بالفعل: Are you a student? والإجابة: Yes, I am. / No, I\'m not.'},
+reading:{title:'A short introduction', text:'My name is Omar. I am twenty-one years old. I am from Egypt, and I live in a small city near the sea. I am a student, and I study information systems. In the evening, I work in a call center for three hours. I like English because I speak to people from other countries.', qs:[
+{q:'How old is Omar?',opts:['Twenty-one','Thirty-one','Twelve'],a:0,why:'The text says "I am twenty-one years old."'},
+{q:'What does he study?',opts:['Medicine','Information systems','English literature'],a:1,why:'"I study information systems."'},
+{q:'Why does he like English?',opts:['He speaks to people from other countries','His teacher is funny','He wants to travel'],a:0,why:'"I like English because I speak to people from other countries."'}
+]},
+writing:{prompt:'اكتب 3 جمل تعرّف بنفسك: اسمك، بلدك، وماذا تدرس أو تعمل.',model:'My name is Osama. I am from Egypt. I am a student, and I study information systems.'},
+speaking:['Say hello and introduce yourself in two sentences.','Ask the other person: "Where are you from?"','Say goodbye politely: "Nice to meet you. Have a good day."']
+},
+{
+title:'Numbers, time and dates', titleAr:'الأرقام والوقت والتواريخ',
+vocab:[
+{en:'number',ar:'رقم',ex:'What is your phone number?'},
+{en:'one hundred',ar:'مية',ex:'The price is one hundred pounds.'},
+{en:'half',ar:'نص',ex:'The meeting is at half past nine.'},
+{en:'hour',ar:'ساعة (مدة)',ex:'The lesson is one hour.'},
+{en:'minute',ar:'دقيقة',ex:'Please wait a minute.'},
+{en:'o\'clock',ar:'بالضبط (الساعة)',ex:'The shift starts at eight o\'clock.'},
+{en:'today',ar:'النهاردة',ex:'I have a lesson today.'},
+{en:'tomorrow',ar:'بكرة',ex:'The delivery is tomorrow.'},
+{en:'Monday',ar:'الاتنين',ex:'I work from Monday to Thursday.'},
+{en:'date',ar:'تاريخ',ex:'What is the date today?'}
+],
+grammar:{title:'Telling the time', ar:'للوقت بنستخدم at: at 8 o\'clock. النص بنقول half past (نص)، والربع بنقول quarter past، وربع إلا quarter to. الساعة الرقمية أسهل: 8:30 = eight thirty، و 8:15 = eight fifteen.',
+examples:['The shift starts at 8 o\'clock.','It is quarter past seven. (7:15)','My break is at half past twelve. (12:30)'],
+tip:'لو حد قالك رقم تليفون، بتقال الأرقام واحد واحد: 0 = "oh" أو "zero".'},
+reading:{title:'My working day', text:'I start work at nine o\'clock in the morning. I have a short break at half past eleven. My shift finishes at six o\'clock. On Monday and Tuesday I study at university, so I work only three days: Wednesday, Thursday and Saturday.', qs:[
+{q:'What time does he start work?',opts:['At nine o\'clock','At half past eleven','At six o\'clock'],a:0,why:'"I start work at nine o\'clock."'},
+{q:'When is his break?',opts:['At nine','At half past eleven','At six'],a:1,why:'"I have a short break at half past eleven."'},
+{q:'How many days does he work?',opts:['Two','Three','Six'],a:1,why:'"I work only three days."'}
+]},
+writing:{prompt:'اكتب 3 جمل عن يومك: امتى تبدأ، امتى تخلص، وأنهي أيام بتشتغل.',model:'I start work at nine o\'clock. I finish at six o\'clock. I work on Wednesday, Thursday and Saturday.'},
+speaking:['Say the time: 7:15, 9:30, 12:45.','Say your phone number slowly, digit by digit.','Say what time you start and finish your day.']
+},
+{
+title:'Family and daily routine', titleAr:'العيلة والروتين اليومي',
+vocab:[
+{en:'family',ar:'عيلة',ex:'I live with my family.'},
+{en:'father',ar:'أب',ex:'My father works in a shop.'},
+{en:'mother',ar:'أم',ex:'My mother is a teacher.'},
+{en:'wake up',ar:'يصحى',ex:'I wake up at seven.'},
+{en:'breakfast',ar:'فطار',ex:'I have breakfast at home.'},
+{en:'go out',ar:'يخرج',ex:'I go out after lunch.'},
+{en:'always',ar:'دائماً',ex:'I always study in the evening.'},
+{en:'usually',ar:'عادةً',ex:'I usually walk to work.'},
+{en:'sometimes',ar:'ساعات',ex:'Sometimes I study at night.'},
+{en:'never',ar:'أبداً',ex:'I never drink coffee at night.'}
+],
+grammar:{title:'Present simple with I / you / we / they', ar:'للعادات بنستخدم المضارع البسيط: الفعل بيبقى زي ما هو مع I/you/we/they، وبنضيف s مع he/she/it. ترتيب التكرار: always (دائماً) → usually (عادةً) → sometimes (ساعات) → never (أبداً).',
+examples:['I wake up at seven.','She works in a bank.','We usually have breakfast together.'],
+tip:'مع never بنستخدم الفعل المثبت: I never drink coffee (مش I never don\'t drink).'},
+reading:{title:'The Hassan family', text:'The Hassan family lives in a flat in Tanta. The father, Adel, works in a bank. He usually leaves home at eight. The mother, Hana, is a teacher, and she always has breakfast with her two children. On Fridays, they all go out together and eat fish.', qs:[
+{q:'Where does Adel work?',opts:['In a bank','In a school','In a shop'],a:0,why:'"The father, Adel, works in a bank."'},
+{q:'Who has breakfast with the children?',opts:['The father','The mother','Nobody'],a:1,why:'"she always has breakfast with her two children."'},
+{q:'What do they do on Fridays?',opts:['They work','They go out and eat fish','They sleep all day'],a:1,why:'"On Fridays, they all go out together and eat fish."'}
+]},
+writing:{prompt:'اكتب 3 جمل عن روتينك: بتصحى امتى، بتعمل إيه، وبتنام امتى.',model:'I wake up at seven o\'clock. I have breakfast and then I study. I usually sleep at eleven.'},
+speaking:['Describe your family in three sentences.','Say three things you always do and one thing you never do.','Ask: "What time do you usually wake up?"']
+},
+{
+title:'Food, shops and prices', titleAr:'الأكل والمحلات والأسعار',
+vocab:[
+{en:'buy',ar:'يشتري',ex:'I want to buy bread.'},
+{en:'price',ar:'سعر',ex:'What is the price, please?'},
+{en:'cheap',ar:'رخيص',ex:'This shirt is cheap.'},
+{en:'expensive',ar:'غالي',ex:'That phone is expensive.'},
+{en:'change',ar:'فكة / باقي',ex:'Here is your change.'},
+{en:'receipt',ar:'إيصال / فاتورة',ex:'Can I have the receipt?'},
+{en:'water',ar:'ميه',ex:'I would like a bottle of water.'},
+{en:'meal',ar:'وجبة',ex:'The meal is fifteen pounds.'},
+{en:'open',ar:'مفتوح / يفتح',ex:'The shop is open until nine.'},
+{en:'closed',ar:'مقفول',ex:'The kitchen is closed now.'}
+],
+grammar:{title:'I would like… / Can I have…?', ar:'أدب الطلب: "I would like" (اختصارها I\'d like) أهدى من "I want". وللسؤال بنقول "Can I have…?" وبنضيف please.',
+examples:['I\'d like a coffee, please.','Can I have the receipt?','I would like to buy two bottles of water.'],
+tip:'لما تطلب أكتر من واحد: two bottles of water، three kilos of rice. الكمية الأول وبعدين of.'},
+reading:{title:'At the corner shop', text:'A small shop on my street opens at eight in the morning and closes at ten at night. The bread there is cheap, but the milk is expensive. The man in the shop always gives a receipt, and he always says "Thank you, have a nice day".', qs:[
+{q:'When does the shop close?',opts:['At eight','At ten at night','At noon'],a:1,why:'"closes at ten at night."'},
+{q:'What is expensive in the shop?',opts:['The bread','The milk','The receipt'],a:1,why:'"the bread there is cheap, but the milk is expensive."'},
+{q:'What does the man always say?',opts:['"Go away"','"Thank you, have a nice day"','"We are closed"'],a:1,why:'The text says he always says "Thank you, have a nice day".'}
+]},
+writing:{prompt:'اكتب 3 جمل عن طلب من مطعم أو محل: عايز إيه، بكام، وهل طلبت الفاتورة.',model:'I would like a chicken meal, please. It is fifty pounds. Can I have the receipt?'},
+speaking:['Order a coffee and a bottle of water politely.','Ask the price of something and say "That\'s expensive".','Ask for the receipt and say thank you.']
+},
+{
+title:'Places and directions', titleAr:'الأماكن والاتجاهات',
+vocab:[
+{en:'street',ar:'شارع',ex:'I live on a quiet street.'},
+{en:'near',ar:'قريب من',ex:'The bank is near the school.'},
+{en:'next to',ar:'جنب',ex:'The pharmacy is next to the bakery.'},
+{en:'behind',ar:'ورا',ex:'The car is behind the building.'},
+{en:'turn left',ar:'اتجه شمال',ex:'Turn left at the traffic light.'},
+{en:'turn right',ar:'اتجه يمين',ex:'Turn right after the bridge.'},
+{en:'straight',ar:'على طول',ex:'Go straight for two minutes.'},
+{en:'address',ar:'عنوان',ex:'What is your address?'},
+{en:'bus stop',ar:'موقف الأتوبيس',ex:'The bus stop is over there.'},
+{en:'map',ar:'خريطة',ex:'I looked at the map on my phone.'}
+],
+grammar:{title:'Imperatives for directions', ar:'أوامر الاتجاهات بتبدأ بالفعل من غير فاعل: Go, Turn, Take, Walk. ولما نضيف please بتبقى أأدب.',
+examples:['Go straight, then turn left.','Take the second street on the right.','Please wait near the bus stop.'],
+tip:'بنستخدم on للشارع: on Tahrir Street. و at للنقطة: at the traffic light.'},
+reading:{title:'Finding the clinic', text:'The clinic is on the main street, next to a small pharmacy. From the bus stop, walk straight for about three minutes. Turn right at the traffic light, and the clinic is behind the blue building. It opens at nine, and the phone number is on the door.', qs:[
+{q:'Where is the clinic?',opts:['Next to a pharmacy','Behind the bus stop','Inside a school'],a:0,why:'"next to a small pharmacy."'},
+{q:'Where do you turn right?',opts:['At the bus stop','At the traffic light','At the pharmacy'],a:1,why:'"Turn right at the traffic light."'},
+{q:'Where is the phone number?',opts:['On the door','On the map','In the pharmacy'],a:0,why:'"the phone number is on the door."'}
+]},
+writing:{prompt:'اكتب 3 جمل توصّل حد من موقف الأتوبيس لحد بيتك.',model:'From the bus stop, go straight for two minutes. Turn left at the pharmacy. My house is next to the small mosque.'},
+speaking:['Give directions from your home to the nearest pharmacy.','Ask someone: "Excuse me, where is the bus stop?"','Say your address slowly and clearly.']
+},
+{
+title:'Work and jobs', titleAr:'الشغل والوظايف',
+vocab:[
+{en:'job',ar:'وظيفة',ex:'I want a job in a call center.'},
+{en:'customer',ar:'عميل',ex:'The customer is waiting on the phone.'},
+{en:'shift',ar:'شيفت / وردية',ex:'My shift starts at two.'},
+{en:'manager',ar:'مدير',ex:'My manager is friendly.'},
+{en:'salary',ar:'راتب',ex:'The salary is good.'},
+{en:'team',ar:'فريق',ex:'I work with a small team.'},
+{en:'training',ar:'تدريب',ex:'The training is two weeks.'},
+{en:'colleague',ar:'زميل',ex:'My colleague speaks English well.'},
+{en:'office',ar:'مكتب',ex:'The office is in the city center.'},
+{en:'interview',ar:'مقابلة',ex:'I have an interview on Monday.'}
+],
+grammar:{title:'Questions with do / does', ar:'للسؤال في المضارع البسيط بنستخدم Do مع I/you/we/they و Does مع he/she/it، والفعل بيرجع للمصدر من غير s.',
+examples:['Do you work here?','Does she speak English?','Do they need help?'],
+tip:'الإجابة القصيرة: Yes, I do. / No, she doesn\'t.'},
+reading:{title:'My first job', text:'Last year I started my first job in a call center. The training was two weeks, and my manager was very patient. My shift starts at two in the afternoon and finishes at ten at night. I speak to customers from many countries, and I like my team a lot.', qs:[
+{q:'How long was the training?',opts:['Two days','Two weeks','Two months'],a:1,why:'"The training was two weeks."'},
+{q:'When does his shift start?',opts:['At two in the afternoon','At ten at night','At nine in the morning'],a:0,why:'"My shift starts at two in the afternoon."'},
+{q:'What does he think about his manager?',opts:['Very patient','Very angry','Very quiet'],a:0,why:'"my manager was very patient."'}
+]},
+writing:{prompt:'اكتب 3 جمل عن شغل تحبه: اسم الوظيفة، ليه عايزها، وإيه أهم مهارة فيها.',model:'I want a job in a call center. I like it because I speak English every day. The most important skill is listening carefully to the customer.'},
+speaking:['Say what job you want and why.','Answer: "Do you work now?" and "Does your job need English?"','Describe your ideal shift and salary in two sentences.']
+}
+]});
+
+LEVELS.push({
+id:'A2', ar:'أساسي', desc:'جمل أطول، ماضي بسيط، مواقف يومية، وبداية إنجليزي التليفون.',
+units:[
+{
+title:'Last weekend (past simple)', titleAr:'الماضي البسيط: آخر ويكند',
+vocab:[
+{en:'yesterday',ar:'امبارح',ex:'I called the office yesterday.'},
+{en:'last night',ar:'امبارح بالليل',ex:'Last night I watched a film.'},
+{en:'went',ar:'رحت (ماضي go)',ex:'I went to Alexandria last week.'},
+{en:'bought',ar:'اشتريت (ماضي buy)',ex:'She bought a new phone.'},
+{en:'met',ar:'قابلت (ماضي meet)',ex:'I met my friend at the café.'},
+{en:'finished',ar:'خلصت',ex:'I finished my shift at ten.'},
+{en:'stayed',ar:'قعدت / مكثت',ex:'We stayed at home all day.'},
+{en:'tired',ar:'تعبان',ex:'I was tired after work.'},
+{en:'busy',ar:'مشغول',ex:'Yesterday was a busy day.'},
+{en:'again',ar:'تاني',ex:'Please call again later.'}
+],
+grammar:{title:'Past simple: regular and irregular', ar:'الماضي البسيط للحاجات اللي خلصت. الأفعال العادية بنضيف لها -ed: work → worked, call → called. وفي أفعال شاذة بتتغير: go → went, buy → bought, meet → met, have → had. النفي والسؤال بـ did: I didn\'t go. Did you call?',
+examples:['I worked from two to ten yesterday.','She didn\'t answer the phone.','Did you finish the report?'],
+tip:'بعد did الفعل بيرجع للمصدر: Did you went؟ ❌ → Did you go؟ ✅'},
+reading:{title:'A long Saturday', text:'Last Saturday I worked a long shift. I started at eight in the morning and finished at six. After work, I met my friend Karim at a small café near the station. We talked about his new job and drank tea. I went home at nine, and I was very tired, so I slept early.', qs:[
+{q:'When did he start work?',opts:['At eight in the morning','At six','At nine at night'],a:0,why:'"I started at eight in the morning."'},
+{q:'Who did he meet?',opts:['His manager','His friend Karim','His brother'],a:1,why:'"I met my friend Karim."'},
+{q:'Why did he sleep early?',opts:['He was very tired','He was sick','He had an exam'],a:0,why:'"I was very tired, so I slept early."'}
+]},
+writing:{prompt:'اكتب 4 جمل عن يومك امبارح: عملت إيه، روحت فين، وقابلت مين.',model:'Yesterday I woke up at nine. I studied for two hours and then I went to work. I finished my shift at eight and met my cousin. I was tired, so I slept early.'},
+speaking:['Say three things you did yesterday.','Ask a question with "Did you…?" about the weekend.','Say what you did not do yesterday.']
+},
+{
+title:'Shopping and money', titleAr:'الشرا والفلوس',
+vocab:[
+{en:'discount',ar:'خصم',ex:'There is a 20% discount today.'},
+{en:'cash',ar:'كاش',ex:'Do you want to pay cash or by card?'},
+{en:'card',ar:'كارت',ex:'I paid by card.'},
+{en:'refund',ar:'استرجاع فلوس',ex:'I asked for a refund.'},
+{en:'order',ar:'طلب / يطلب',ex:'I want to order two shirts.'},
+{en:'size',ar:'مقاس',ex:'What size do you need?'},
+{en:'available',ar:'متاح',ex:'The blue one is not available.'},
+{en:'delivery',ar:'توصيل',ex:'Delivery takes three days.'},
+{en:'total',ar:'الإجمالي',ex:'The total is 350 pounds.'},
+{en:'warranty',ar:'ضمان',ex:'The phone has a one-year warranty.'}
+],
+grammar:{title:'How much / How many', ar:'How much للسؤال عن السعر أو الكمية غير المعدودة (much = كتير). How many للعدد المعدود. وبنستخدم much في النفي والأسئلة بس.',
+examples:['How much is this bag?','How many shirts did you buy?','There isn\'t much time.'],
+tip:'much مع الميه والسكر والوقت، و many مع الكتب والأيام والأشخاص.'},
+reading:{title:'Returning a jacket', text:'Last week I bought a jacket online. The size was wrong, so I called the shop. The man on the phone was polite. He said I could return it and get a full refund in seven days. He also told me the same jacket in my size was available in black. I ordered it, and the delivery took three days.', qs:[
+{q:'Why did he call the shop?',opts:['The size was wrong','The colour was wrong','The price was high'],a:0,why:'"The size was wrong."'},
+{q:'How long does the refund take?',opts:['Three days','Seven days','One month'],a:1,why:'"a full refund in seven days."'},
+{q:'What colour did he order?',opts:['Black','Blue','White'],a:0,why:'"the same jacket in my size was available in black."'}
+]},
+writing:{prompt:'اكتب 3-4 جمل عن مشكلة في طلب اشتريته وإزاي اتحلت.',model:'I ordered a shirt online last week. The size was wrong, so I called the shop. The man was polite and offered a refund. I sent the shirt back and got my money after seven days.'},
+speaking:['Ask how much something costs and how many items are left.','Say: "I paid by card, but I need a receipt."','Complain politely about a late delivery.']
+},
+{
+title:'Health and appointments', titleAr:'الصحة والحجز',
+vocab:[
+{en:'appointment',ar:'ميعاد',ex:'I have an appointment at four.'},
+{en:'headache',ar:'صداع',ex:'I have a bad headache.'},
+{en:'pain',ar:'وجع',ex:'The pain started yesterday.'},
+{en:'medicine',ar:'دوا',ex:'Take this medicine twice a day.'},
+{en:'doctor',ar:'دكتور',ex:'The doctor will see you now.'},
+{en:'clinic',ar:'عيادة',ex:'The clinic opens at nine.'},
+{en:'available',ar:'متاح',ex:'Is Doctor Ali available today?'},
+{en:'cancel',ar:'يلغي',ex:'I need to cancel my appointment.'},
+{en:'reschedule',ar:'يغيّر الميعاد',ex:'Can we reschedule for tomorrow?'},
+{en:'urgent',ar:'مستعجل',ex:'It is urgent, please.'}
+],
+grammar:{title:'Have got and need to', ar:'للتعبير عن الحاجة: I need to + فعل. وللأعراض: I have got a headache (أو I have a headache). السؤال: Do I need to…?',
+examples:['I need to cancel my appointment.','She has got a pain in her back.','Do I need to bring my ID?'],
+tip:'في التليفون بنقول "I need to change my appointment" أأدب من "I want another time".'},
+reading:{title:'Calling the clinic', text:'On Monday morning, Nour called the clinic because she had a bad headache. The receptionist said the doctor was not available in the morning, but there was an appointment at half past four. Nour took it. The receptionist told her to bring her ID card and to arrive ten minutes early.', qs:[
+{q:'Why did Nour call the clinic?',opts:['She had a bad headache','She wanted a job','She lost her ID card'],a:0,why:'"she had a bad headache."'},
+{q:'When is her appointment?',opts:['In the morning','At half past four','At nine'],a:1,why:'"there was an appointment at half past four."'},
+{q:'What should she bring?',opts:['Her ID card','Her medicine','Her friend'],a:0,why:'"bring her ID card."'}
+]},
+writing:{prompt:'اكتب 3 جمل: بتتصل بالعيادة تغيّر ميعادك، وإيه اللي بتقوله.',model:'Hello, this is Osama. I have an appointment today at four, but I can\'t come. Can I reschedule for tomorrow morning, please?'},
+speaking:['Describe a simple health problem to a doctor.','Call a clinic and change your appointment.','Ask: "Is the doctor available this afternoon?"']
+},
+{
+title:'Travel and transport', titleAr:'السفر والمواصلات',
+vocab:[
+{en:'ticket',ar:'تذكرة',ex:'I bought a ticket to Cairo.'},
+{en:'train',ar:'قطر',ex:'The train leaves at seven.'},
+{en:'platform',ar:'رصيف',ex:'The train is on platform two.'},
+{en:'delay',ar:'تأخير',ex:'There is a thirty-minute delay.'},
+{en:'arrive',ar:'يوصل',ex:'We arrive at ten.'},
+{en:'leave',ar:'يمشي / يسيب',ex:'The bus leaves in five minutes.'},
+{en:'one way',ar:'اتجاه واحد',ex:'One way or return?'},
+{en:'luggage',ar:'شنط',ex:'How much luggage do you have?'},
+{en:'seat',ar:'كرسي',ex:'I would like a window seat.'},
+{en:'change',ar:'يغيّر / تحويل',ex:'You need to change trains in Tanta.'}
+],
+grammar:{title:'Present continuous for future plans', ar:'للخطط القريبة بنستخدم am/is/are + الفعل + ing: I am travelling tomorrow. وبنستخدم عادة كلمات زي tomorrow, next week, tonight.',
+examples:['I am travelling to Cairo tomorrow.','We are leaving at six.','She is not coming tonight.'],
+tip:'الفرق: "I go to Cairo every week" (عادة) و "I am going to Cairo tomorrow" (خطة).'},
+reading:{title:'A delayed train', text:'Ahmed wanted to travel from Alexandria to Cairo on Friday. He bought a one-way ticket and arrived at the station early. The train was thirty minutes late, so he waited on platform two and called his sister. She told him the meeting was moved to the afternoon, so he was not worried.', qs:[
+{q:'Where did Ahmed travel to?',opts:['Cairo','Tanta','Aswan'],a:0,why:'"from Alexandria to Cairo".'},
+{q:'Why did he wait on the platform?',opts:['The train was late','He lost his ticket','He was early for a meeting'],a:0,why:'"The train was thirty minutes late."'},
+{q:'What did his sister tell him?',opts:['The meeting moved to the afternoon','The train was cancelled','She bought a ticket'],a:0,why:'"She told him the meeting was moved to the afternoon."'}
+]},
+writing:{prompt:'اكتب 3-4 جمل عن رحلة قريبة: رايح فين، امتى، وإزاي.',model:'I am travelling to Alexandria next Friday. I am going by train because it is cheaper. The train leaves at seven in the morning. I am coming back the same day.'},
+speaking:['Ask for a return ticket to Cairo.','Ask what platform the train leaves from.','Explain that you will be late because of a delay.']
+},
+{
+title:'Phone English: the basics', titleAr:'إنجليزي التليفون: الأساسيات',
+vocab:[
+{en:'speak to',ar:'يتكلم مع',ex:'Can I speak to Mr. Ali, please?'},
+{en:'hold on',ar:'استنى لحظة',ex:'Please hold on for a moment.'},
+{en:'call back',ar:'يعاود الاتصال',ex:'I will call you back.'},
+{en:'message',ar:'رسالة',ex:'Can I take a message?'},
+{en:'spell',ar:'يتهجى',ex:'Can you spell your name, please?'},
+{en:'repeat',ar:'يعيد',ex:'Could you repeat that, please?'},
+{en:'line',ar:'خط / سطر',ex:'The line is very bad.'},
+{en:'available',ar:'متاح',ex:'He is not available right now.'},
+{en:'wrong number',ar:'رقم غلط',ex:'Sorry, wrong number.'},
+{en:'extend',ar:'يمدّد',ex:'Can you extend my appointment?'}
+],
+grammar:{title:'Polite phone phrases', ar:'أهم جمل التليفون: "Can I speak to…?", "Who is calling, please?", "Could you hold on a moment?", "I\'ll put you through", "Can I take a message?". كلمة could أأدب من can.',
+examples:['Good morning, this is Osama from Suez Company.','Could you hold on a moment, please?','I\'m sorry, he is not available right now.'],
+tip:'الاسم بيتهجى على التليفون: "O-S-A-M-A". ولما الرقم مش واضح: "Could you repeat the number, please?"'},
+reading:{title:'A call to the office', text:'"Good morning, Suez Company. How can I help you?" "Hello, can I speak to Ms. Hoda, please?" "May I ask who is calling?" "This is Osama Aed." "I am sorry, she is not available right now. Can I take a message?" "Yes, please. My number is 0101 779 1069. Could she call me back before five?" "Of course. Thank you for calling."', qs:[
+{q:'Who does the caller want to speak to?',opts:['Ms. Hoda','Mr. Ali','The manager'],a:0,why:'"can I speak to Ms. Hoda, please?"'},
+{q:'Why can\'t he speak to her?',opts:['She is not available','She is on holiday','He has the wrong number'],a:0,why:'"she is not available right now."'},
+{q:'What does the caller ask for?',opts:['A call back before five','A new number','An email'],a:0,why:'"Could she call me back before five?"'}
+]},
+writing:{prompt:'اكتب مكالمة قصيرة (4 جمل) بتبدأها وتطلب فيها موظف وتحجز معاد.',model:'Good morning, this is Osama Aed. Can I speak to Mr. Hassan, please? I would like to book an appointment for tomorrow. Could you call me back on 0101 779 1069?'},
+speaking:['Answer a call: "Good morning, how can I help you?"','Ask someone to hold on, then offer to take a message.','Spell your full name and repeat your phone number slowly.']
+},
+{
+title:'Describing people and opinions', titleAr:'وصف الناس والرأي',
+vocab:[
+{en:'friendly',ar:'ودود',ex:'The receptionist was very friendly.'},
+{en:'patient',ar:'صبور',ex:'You need to be patient with customers.'},
+{en:'polite',ar:'مؤدب',ex:'He is always polite on the phone.'},
+{en:'serious',ar:'جدي',ex:'She is serious about her work.'},
+{en:'helpful',ar:'بيساعد',ex:'The staff were helpful.'},
+{en:'nervous',ar:'متوتر',ex:'I was nervous in the interview.'},
+{en:'confident',ar:'واثق',ex:'Speaking English makes me more confident.'},
+{en:'I think',ar:'أنا شايف / أعتقد',ex:'I think this job is good for me.'},
+{en:'in my opinion',ar:'في رأيي',ex:'In my opinion, listening is the hardest skill.'},
+{en:'agree',ar:'يوافق',ex:'I agree with you.'}
+],
+grammar:{title:'Giving opinions', ar:'لإبداء الرأي: I think…, In my opinion…, For me… . وللموافقة: I agree / That\'s true. وللرفض بلطف: I\'m not sure about that / I see it differently.',
+examples:['I think English is important for this job.','In my opinion, the training was useful.','I agree, but I have one question.'],
+tip:'بعد think بنستخدم جملة كاملة: I think he is friendly (مش I think he friendly).'},
+reading:{title:'The best colleague', text:'My colleague Mona is the best person on our team. She is patient with angry customers, and she never speaks quickly. In my opinion, her best skill is listening. When a customer is nervous, she says: "I understand, let me help you." I think every new agent should listen to her calls.', qs:[
+{q:'What is Mona\'s best skill according to the writer?',opts:['Listening','Speaking fast','Writing emails'],a:0,why:'"her best skill is listening."'},
+{q:'How is Mona with angry customers?',opts:['Patient','Angry','Silent'],a:0,why:'"She is patient with angry customers."'},
+{q:'What does she say to nervous customers?',opts:['"I understand, let me help you"','"Please call later"','"I don\'t know"'],a:0,why:'The text quotes her saying "I understand, let me help you."'}
+]},
+writing:{prompt:'اكتب 3-4 جمل عن زميل أو صاحب بتحبه: إيه أحسن حاجة فيه وليه.',model:'My friend Karim is very patient and friendly. In my opinion, his best skill is listening. He always helps me when I have a problem. I think he will be a good manager one day.'},
+speaking:['Describe a person you like in three sentences.','Give your opinion about learning English with a phone app.','Disagree politely with: "Grammar is not important."']
+}
+]});
+
+LEVELS.push({
+id:'B1', ar:'متوسط', desc:'إنجليزي شغل الكول سنتر: افتتاح المكالمة، التوضيح، الانتظار، الاعتذار، والتعامل مع عميل غضبان.',
+units:[
+{
+title:'Opening a call', titleAr:'افتتاح المكالمة والتعريف بالمتصل',
+vocab:[
+{en:'account',ar:'حساب',ex:'Can I have your account number, please?'},
+{en:'reference number',ar:'رقم مرجعي',ex:'Your reference number is 4457.'},
+{en:'caller',ar:'المتصل',ex:'The caller is waiting on line two.'},
+{en:'department',ar:'قسم',ex:'I will transfer you to the billing department.'},
+{en:'query',ar:'استفسار',ex:'I am calling about a query on my bill.'},
+{en:'regarding',ar:'بخصوص',ex:'I am calling regarding my order.'},
+{en:'identify',ar:'يتحقق من الهوية',ex:'I need to identify you first.'},
+{en:'date of birth',ar:'تاريخ الميلاد',ex:'Could you confirm your date of birth?'},
+{en:'postcode',ar:'الرمز البريدي',ex:'What is your postcode, please?'},
+{en:'assist',ar:'يساعد',ex:'How can I assist you today?'}
+],
+grammar:{title:'Indirect questions (polite questions)', ar:'في الشغل بنسأل بطريقة مؤدبة: بنبدأ بـ Could you tell me…? / May I ask…? وبعدها الترتيب بيبقى عادي زي الجملة الخبرية (من غير do/does). مثال: What is your name? → Could you tell me what your name is?',
+examples:['Could you tell me what your account number is?','May I ask who is calling, please?','Could you confirm your date of birth for me?'],
+tip:'الغلطة الشائعة: "Could you tell me what is your name?" ❌ الصح: "…what your name is." ✅'},
+reading:{title:'First thirty seconds', text:'"Good morning, thank you for calling Northline Support. My name is Osama. How can I assist you today?" "Hi, I have a problem with my internet." "I can help with that. May I ask who I am speaking to?" "This is Sara Mostafa." "Thank you, Sara. Could you confirm your account number for me, please?" "It is 8-8-2-4-1-0." "Thank you. And could you tell me what the problem is exactly?"', qs:[
+{q:'Why does the agent ask for the account number?',opts:['To identify the caller','To sell a product','To end the call'],a:0,why:'The agent needs the account number to identify the customer before helping.'},
+{q:'Which phrase is the most polite way to ask the name?',opts:['May I ask who I am speaking to?','What is your name?','Who are you?'],a:0,why:'"May I ask who I am speaking to?" is the polite, standard call-center form.'},
+{q:'What is the customer\'s problem?',opts:['A problem with her internet','A wrong bill','A late delivery'],a:0,why:'"I have a problem with my internet."'}
+]},
+writing:{prompt:'اكتب أول 4 جمل بتقولها لما ترد على مكالمة شغل (تحية، اسمك، عرض مساعدة، طلب التحقق من العميل).',model:'Good afternoon, thank you for calling Delta Services. My name is Osama. How can I assist you today? Could you confirm your account number for me, please?'},
+speaking:['Answer a call with a full, friendly opening (3 sentences).','Ask the caller to confirm their name and account number politely.','Explain to the caller which department you are transferring them to.']
+},
+{
+title:'Clarifying and spelling over the phone', titleAr:'التوضيح والتهجّي على التليفون',
+vocab:[
+{en:'clarify',ar:'يوضّح',ex:'Let me clarify that for you.'},
+{en:'spell out',ar:'يتهجى حرف حرف',ex:'Let me spell that out for you.'},
+{en:'digits',ar:'أرقام',ex:'Could you say the digits one by one?'},
+{en:'background noise',ar:'دوشة في الخلفية',ex:'There is a lot of background noise.'},
+{en:'break up',ar:'الصوت بيقطع',ex:'Your voice is breaking up.'},
+{en:'slow down',ar:'يبطّأ',ex:'Could you slow down a little?'},
+{en:'confirm',ar:'يأكد',ex:'Let me confirm that back to you.'},
+{en:'correct',ar:'صح / صحيح',ex:'Is that correct?'},
+{en:'as in',ar:'زي حرف في كلمة',ex:'B as in Bravo.'},
+{en:'misheard',ar:'سمعت غلط',ex:'I think I misheard you.'}
+],
+grammar:{title:'Confirming back (echoing) and the phonetic alphabet', ar:'لما تاخد بيانات، رجّعها للعميل: "So that\'s S-A-R-A, Mostafa, and the number ends 4-1-0. Is that correct?". وللحروف اللي بتتلخبط بنستخدم كلمات: A as in Alpha, B as in Bravo, M as in Mike, N as in November, S as in Sierra, T as in Tango, P as in Papa, B as in Bravo (P و B أخطر حرفين على التليفون).',
+examples:['Could you spell that for me, please?','So that is double four, seven, one. Is that correct?','M as in Mike, A as in Alpha.'],
+tip:'الأرقام المتكررة: 44 = double four، و 0 = "oh" في أمريكا أو "zero".'},
+reading:{title:'A name that is hard to hear', text:'"Could you give me your surname, please?" "Yes, it is El-Sayed." "Could you spell that for me?" "E-L, dash, S-A-Y-E-D." "Thank you. And your first name?" "Osama." "Is that O-S-A-M-A?" "Yes, that is correct." "Great. And your phone number, please, digit by digit." "Zero-one-zero-one, seven-seven-nine, one-zero-six-nine." "Let me confirm: 0101 779 1069. Is that right?" "Yes."', qs:[
+{q:'Why does the agent ask the caller to spell the surname?',opts:['To make sure the name is written correctly','To check his English','Because the system is slow'],a:0,why:'Spelling avoids errors when the name is unclear on the phone.'},
+{q:'What does "digit by digit" mean?',opts:['Say each number separately','Say the number fast','Write the number'],a:0,why:'It means reading each digit one at a time.'},
+{q:'What is the caller\'s phone number?',opts:['0101 779 1069','0101 797 1609','1010 779 1096'],a:0,why:'The agent reads back 0101 779 1069 and the caller confirms.'}
+]},
+writing:{prompt:'اكتب 4 جمل: بتطلب من عميل يتهجى اسمه ويقول الرقم رقم رقم، وبتأكد له البيانات.',model:'Could you spell your surname for me, please? Thank you. Could you say the number digit by digit? Let me confirm: 0101 779 1069, and the name is E-L-S-A-Y-E-D. Is that correct?'},
+speaking:['Spell "Mostafa" and "El-Sayed" using the phonetic alphabet.','Read these numbers slowly: 0101 779 1069, 2024, 44.','Ask a caller to slow down and repeat the last three digits.']
+},
+{
+title:'Holding, transferring and messages', titleAr:'الانتظار والتحويل وأخذ رسالة',
+vocab:[
+{en:'hold on',ar:'استنى',ex:'Could you hold on for a moment, please?'},
+{en:'put you through',ar:'أوصّلك',ex:'I will put you through to my manager.'},
+{en:'transfer',ar:'يحوّل',ex:'I am transferring your call now.'},
+{en:'take a message',ar:'يسجّل رسالة',ex:'Can I take a message?'},
+{en:'get back to you',ar:'أرجع لك',ex:'I will get back to you within an hour.'},
+{en:'extension',ar:'تحويلة',ex:'His extension is 214.'},
+{en:'on another call',ar:'في مكالمة تانية',ex:'She is on another call right now.'},
+{en:'unavailable',ar:'غير متاح',ex:'The line manager is unavailable.'},
+{en:'voicemail',ar:'بريد صوتي',ex:'I will send you to his voicemail.'},
+{en:'note',ar:'ملاحظة / يسجّل',ex:'I have noted that on your account.'}
+],
+grammar:{title:'Will for promises and instant decisions', ar:'لما توعد العميل بحاجة على التليفون بنستخدم will: I will send you an email. I will call you back. وللخطة المرتبة مسبقاً: I am going to… . ومهم جداً: متوعدش بحاجة مش مضمونة.',
+examples:['I will check that and call you back.','I will put you through now.','We will send a confirmation email today.'],
+tip:'متعِدش بوقت مش متأكد منه. قول: "within one working day" بدل "in ten minutes".'},
+reading:{title:'A call that needs a transfer', text:'"I would like to speak to someone about my invoice." "I can help with invoices. Could you hold on for a moment while I open your account?" "Sure." "Thank you for waiting. I can see the invoice, but it needs approval from my supervisor. She is on another call right now. Can I take your number and ask her to get back to you within two hours?" "Yes, please. It is 0101 779 1069." "Thank you. I have noted that on your account. She will call you back within two hours."', qs:[
+{q:'Why does the agent ask the caller to hold on?',opts:['To open the account','To end the call','To transfer to billing'],a:0,why:'"Could you hold on for a moment while I open your account?"'},
+{q:'Why can\'t the supervisor speak now?',opts:['She is on another call','She is on holiday','She has left the company'],a:0,why:'"She is on another call right now."'},
+{q:'What promise does the agent make?',opts:['A call back within two hours','A refund today','A new invoice by email'],a:0,why:'"She will call you back within two hours."'}
+]},
+writing:{prompt:'اكتب 4-5 جمل: بتقول للعميل يستنى، بعدين بتحوّله لزميل، وبعدين بتاخد رقمه.',model:'Could you hold on for a moment, please? Thank you for waiting. I need to transfer you to my colleague in billing. She is on another call now, so can I take your number? I will ask her to get back to you within two hours.'},
+speaking:['Ask a caller to hold, then thank them for waiting.','Transfer a call and give the extension number.','Take a message: name, number, and the best time to call back.']
+},
+{
+title:'Apologising and giving bad news', titleAr:'الاعتذار وتوصيل خبر وحش',
+vocab:[
+{en:'apologise',ar:'يعتذر',ex:'I apologise for the delay.'},
+{en:'inconvenience',ar:'إزعاج',ex:'I am sorry for the inconvenience.'},
+{en:'delay',ar:'تأخير',ex:'There is a delay in the delivery.'},
+{en:'unfortunately',ar:'للأسف',ex:'Unfortunately, the item is out of stock.'},
+{en:'out of stock',ar:'خلص من المخزن',ex:'The black model is out of stock.'},
+{en:'alternative',ar:'بديل',ex:'We can offer an alternative.'},
+{en:'compensation',ar:'تعويض',ex:'You may be entitled to compensation.'},
+{en:'policy',ar:'سياسة الشركة',ex:'Our policy allows a refund within 14 days.'},
+{en:'escalate',ar:'يرفع للمسؤول',ex:'I will escalate this to my supervisor.'},
+{en:'assure',ar:'يطمّن',ex:'I can assure you it will be fixed today.'}
+],
+grammar:{title:'Softening bad news', ar:'الخبر الوحش بيتقال بهدوء وبترتيب: اعتذار → الحقيقة → الحل. استخدم unfortunately و I\'m afraid، ومتستخدمش كلمة "no" لوحدها. ودايماً اقفل بحل أو خطوة جاية.',
+examples:['I am afraid the item is out of stock at the moment.','Unfortunately, we cannot refund after 14 days, but I can offer a replacement.','I apologise for the inconvenience. I will escalate this now.'],
+tip:'متبدأش الاعتذار بـ "You are wrong". ابدأ بـ "I understand" وبعدين "I\'m afraid…".'},
+reading:{title:'A late delivery', text:'"My order was supposed to arrive on Monday, and it is Thursday." "I am very sorry for the delay, and I apologise for the inconvenience. Let me check your order." "Please do." "I can see the parcel left our warehouse on Tuesday, but the courier has a delay in your area. Unfortunately, the earliest delivery is tomorrow afternoon. I can assure you it will arrive tomorrow. I have also added a note so you can contact me directly if it does not."', qs:[
+{q:'What is the customer complaining about?',opts:['A late delivery','A wrong item','A high price'],a:0,why:'The order was due Monday and it is Thursday.'},
+{q:'When is the earliest new delivery?',opts:['Tomorrow afternoon','Today evening','Next Monday'],a:0,why:'"the earliest delivery is tomorrow afternoon."'},
+{q:'What does the agent do at the end?',opts:['Adds a note so the customer can contact them','Cancels the order','Offers a refund'],a:0,why:'"I have also added a note so you can contact me directly."'}
+]},
+writing:{prompt:'اكتب 4 جمل: بتعتذر للعميل عن تأخير، بتقول الحقيقة، وبتقترح حل.',model:'I am very sorry for the delay, and I apologise for the inconvenience. Unfortunately, the courier has a delay in your area. The earliest delivery is tomorrow afternoon. I will send you a message as soon as it is out for delivery.'},
+speaking:['Apologise for a 20-minute wait on the phone.','Tell a customer an item is out of stock and offer an alternative.','Say no to a refund politely and offer another solution.']
+},
+{
+title:'Handling an angry customer', titleAr:'التعامل مع عميل غضبان',
+vocab:[
+{en:'calm down',ar:'يهدى',ex:'Please stay calm, I am here to help.'},
+{en:'frustrated',ar:'متضايق / محبط',ex:'I understand you are frustrated.'},
+{en:'raise your voice',ar:'تعلي صوتك',ex:'There is no need to raise your voice.'},
+{en:'resolve',ar:'يحل',ex:'I want to resolve this today.'},
+{en:'complaint',ar:'شكوى',ex:'I will open a complaint for you.'},
+{en:'ticket',ar:'تذكرة مشكلة',ex:'I have created a ticket for this issue.'},
+{en:'supervisor',ar:'مشرف',ex:'Let me speak to my supervisor.'},
+{en:'understand',ar:'يفهم',ex:'I understand how you feel.'},
+{en:'immediately',ar:'فوراً',ex:'I will do that immediately.'},
+{en:'follow up',ar:'يتابع',ex:'I will follow up with the courier.'}
+],
+grammar:{title:'De-escalation language', ar:'الترتيب اللي بيهدي العميل: (1) اسمع من غير مقاطعة، (2) اعترف بالمشكلة: "I understand why you are upset", (3) قول اللي هتعمله: "Here is what I can do", (4) حدد وقت. متقولش "calm down" في أول 10 ثواني، دي بتزوّد الغضب. ومتقاطعش العميل.',
+examples:['I understand why you are upset, and I want to fix this.','Here is what I can do: I will follow up with the courier today.','I will open a complaint and give you the reference number.'],
+tip:'لو العميل سَبّ أو صوّت: "I want to help you, but I need us to keep this conversation respectful."'},
+reading:{title:'The customer is shouting', text:'"This is the third time I have called! Nobody helps me!" "I understand why you are upset, and I am sorry this has happened three times. Let me look at the notes from your last call." "Nobody wrote anything!" "I can see the notes now, and I agree they are not complete. Here is what I will do: I will create a complaint today, I will follow up with the technical team myself, and I will call you back before six o\'clock with an update. Can I confirm your number?" "It is 0101 779 1069." "Thank you. I have noted that. You will hear from me before six."', qs:[
+{q:'What is the first thing the agent does?',opts:['Acknowledges the customer\'s frustration','Explains the policy','Transfers the call'],a:0,why:'"I understand why you are upset" comes first.'},
+{q:'What does the agent promise to do?',opts:['Create a complaint and call back before six','Refund the customer immediately','Close the account'],a:0,why:'"I will create a complaint today… I will call you back before six o\'clock."'},
+{q:'Why is promising a specific time important here?',opts:['It gives the customer something concrete to expect','It ends the call faster','It is company policy'],a:0,why:'A clear, realistic time gives the customer a concrete expectation and rebuilds trust.'}
+]},
+writing:{prompt:'اكتب 5 جمل لعميل غضبان: اعترف بمشكلته، اعتذر، قول خطواتك، وحدد وقت متابعة.',model:'I understand why you are upset, and I am sorry this happened. You are right to expect better service. Here is what I will do: I will open a complaint now and follow up with the technical team myself. I will call you back before six o\'clock today with an update. Is this number the best one to reach you on?'},
+speaking:['Respond to a shouting customer without interrupting them.','Acknowledge the problem and promise one realistic action.','Stay calm and ask for the customer\'s number again.']
+},
+{
+title:'Shift work vocabulary', titleAr:'مصطلحات الشيفت والشغل',
+vocab:[
+{en:'rota',ar:'جدول الورديات',ex:'The new rota starts on Sunday.'},
+{en:'night shift',ar:'شيفت ليلي',ex:'I work the night shift this week.'},
+{en:'break',ar:'بريك',ex:'My break is at seven.'},
+{en:'overtime',ar:'وقت إضافي',ex:'I did two hours of overtime.'},
+{en:'target',ar:'هدف',ex:'Our target is forty calls a day.'},
+{en:'queue',ar:'طابور المكالمات',ex:'There are twelve calls in the queue.'},
+{en:'wrap up',ar:'يقفل المكالمة',ex:'Please wrap up the call in two minutes.'},
+{en:'handover',ar:'تسليم الشيفت',ex:'The handover is at ten.'},
+{en:'coaching',ar:'تدريب فردي',ex:'I have coaching with my team leader.'},
+{en:'performance',ar:'الأداء',ex:'Your performance improved this month.'}
+],
+grammar:{title:'First conditional and polite requests to a manager', ar:'الشرط الأول: If + مضارع بسيط, will + مصدر. مثال: If the customer calls again, I will escalate it. ولطلب من المدير: Could I…? / Would it be possible to…?',
+examples:['If the queue gets longer, I will ask for support.','Could I take my break at seven today?','Would it be possible to change my shift on Thursday?'],
+tip:'في الشغل، الطلب المؤدب بيتبني: (سبب قصير) + (طلب) + (شكر): "I have a doctor\'s appointment, so would it be possible to swap my shift? Thanks."'},
+reading:{title:'Handover notes', text:'Before the handover at ten, I write short notes for the next shift. Today the queue was very long in the morning, and two customers asked for a supervisor. One complaint is still open: the customer in flat 4B is waiting for a courier update, and I promised a call before six. My team leader said my performance was good, but my average call time was too long, so we have coaching on Thursday.', qs:[
+{q:'What is still open at handover?',opts:['One complaint about a courier update','A refund','A new order'],a:0,why:'"One complaint is still open: the customer in flat 4B is waiting for a courier update."'},
+{q:'What did the team leader say about performance?',opts:['Good, but calls are too long','Bad, needs training','Perfect, no changes'],a:0,why:'"my performance was good, but my average call time was too long."'},
+{q:'When is the coaching?',opts:['Thursday','Sunday','Today at ten'],a:0,why:'"we have coaching on Thursday."'}
+]},
+writing:{prompt:'اكتب 4-5 جمل handover لزميلك في الشيفت اللي بعدك.',model:'Handover notes for the evening shift. The queue was long this morning, but it is quiet now. One complaint is still open: flat 4B is waiting for a courier update, and I promised a call before six. Two customers asked for a supervisor and their numbers are on the account. Please follow up if the courier does not reply by five.'},
+speaking:['Ask your manager politely to change your shift.','Describe your shift and your daily target in three sentences.','Give a 30-second handover to the next agent.']
+}
+]});
+
+LEVELS.push({
+id:'B2', ar:'متوسط عالي', desc:'مكالمات أصعب: شرح خطوات، سياسات، أرقام وفلوس، رفض طلب بلطف، تصعيد، ومقابلة شغل.',
+units:[
+{
+title:'Explaining a process step by step', titleAr:'شرح خطوات بشكل واضح',
+vocab:[
+{en:'process',ar:'عملية / خطوات',ex:'Let me explain the process.'},
+{en:'first of all',ar:'أول حاجة',ex:'First of all, I will verify your details.'},
+{en:'after that',ar:'بعد كده',ex:'After that, the system will send you an email.'},
+{en:'once',ar:'بمجرد ما',ex:'Once the payment clears, we ship the order.'},
+{en:'verify',ar:'يتحقق',ex:'We need to verify your address.'},
+{en:'system',ar:'نظام',ex:'The system is slow today.'},
+{en:'update',ar:'يحدّث / تحديث',ex:'I will update your details now.'},
+{en:'confirmation',ar:'تأكيد',ex:'You will receive a confirmation email.'},
+{en:'within',ar:'خلال',ex:'It arrives within three working days.'},
+{en:'working days',ar:'أيام عمل',ex:'Refunds take five working days.'}
+],
+grammar:{title:'Sequencing a process', ar:'لشرح خطوات: First / First of all → Then / After that → Once … → Finally. وبعد Once بنستخدم مضارع بسيط للشرط: Once the payment clears, we ship the order (مش will clears). وكلمة within معناها "خلال" مدة، و in معناها "بعد" مدة.',
+examples:['First of all, I verify the account. After that, I send the form.','Once you send the form, we open the case.','You will receive the refund within five working days.'],
+tip:'في المكالمة، قول الخطوات قصيرة: 3 خطوات كفاية، وبعدين اسأل: "Does that make sense so far?"'},
+reading:{title:'Explaining a refund', text:'"So how does the refund work?" "Let me explain the process. First of all, I will send you a short form by email. Once you fill it in and attach a photo of the item, our warehouse team checks the return. After that, the finance team approves the refund, and the money goes back to the same card you paid with. It usually takes five working days. Would you like me to send the form now?"', qs:[
+{q:'What is the first step in the refund process?',opts:['A form is sent by email','The money is returned','The card is cancelled'],a:0,why:'"First of all, I will send you a short form by email."'},
+{q:'How long does the refund usually take?',opts:['Five working days','Two hours','One month'],a:0,why:'"It usually takes five working days."'},
+{q:'Which question does the agent use to check understanding?',opts:['"Does that make sense so far?" style check-ins','"Why did you buy it?"','"Are you angry?"'],a:0,why:'Checking understanding with a short question keeps the customer with you.'}
+]},
+writing:{prompt:'اكتب 4-5 جمل تشرح لعيلتك خطوات عمل حساب جديد على تطبيق (بالترتيب).',model:'First of all, download the app from the store. After that, open it and choose "Create account". Once you enter your email, the app sends you a code. Then you create a password and confirm it. Finally, you can log in and add your details.'},
+speaking:['Explain a three-step process to a customer slowly and clearly.','Explain how a refund works, using first, after that, finally.','Check understanding at the end of your explanation.']
+},
+{
+title:'Policies: what you can and cannot do', titleAr:'السياسات: مسموح وممنوع',
+vocab:[
+{en:'policy',ar:'سياسة',ex:'Our policy does not allow that.'},
+{en:'eligible',ar:'مستحق',ex:'You are eligible for a free replacement.'},
+{en:'terms',ar:'شروط',ex:'The terms are on our website.'},
+{en:'within 14 days',ar:'خلال 14 يوم',ex:'You can return it within 14 days.'},
+{en:'exception',ar:'استثناء',ex:'I can ask for an exception.'},
+{en:'approval',ar:'موافقة',ex:'This needs approval from a manager.'},
+{en:'authorise',ar:'يفوّض / يعتمد',ex:'Only a supervisor can authorise that.'},
+{en:'charge',ar:'يحسب مبلغ / رسم',ex:'There is a small charge for delivery.'},
+{en:'waive',ar:'يتنازل عن (رسم)',ex:'We can waive the fee this time.'},
+{en:'non-refundable',ar:'غير قابل للاسترجاع',ex:'The deposit is non-refundable.'}
+],
+grammar:{title:'Modals: must, have to, can, be allowed to', ar:'للسياسات: must / have to = لازم. can / be allowed to = مسموح. mustn\'t = ممنوع. don\'t have to = مش لازم (اختياري). وللرفض المؤدب: I\'m afraid I\'m not able to…',
+examples:['I have to verify your address before I can help.','You are not allowed to change the name on the account.','I\'m afraid I\'m not able to waive the fee, but I can ask my supervisor.'],
+tip:'لما ترفض، دايماً قول إيه اللي تقدر تعمله: "I can\'t do X, but I can do Y."'},
+reading:{title:'A request that breaks policy', text:'"I want to return the phone. I bought it two months ago." "I understand. Our returns policy allows a return within 14 days, so I am afraid the standard return is not possible after two months. However, the phone still has a one-year warranty, so you are eligible for a repair at no cost. I can book that for you today. If you would prefer a replacement, I would have to ask my supervisor for approval, and I cannot promise the answer." "Book the repair."', qs:[
+{q:'Why can\'t the agent accept the return?',opts:['The 14-day return window has passed','The phone is broken','The customer has no receipt'],a:0,why:'"Our returns policy allows a return within 14 days" and the phone was bought two months ago.'},
+{q:'What is the customer eligible for?',opts:['A free repair under warranty','A full refund','A new phone for free'],a:0,why:'"you are eligible for a repair at no cost."'},
+{q:'What does the agent do before promising a replacement?',opts:['Says it needs supervisor approval','Nothing, it is automatic','Cancels the warranty'],a:0,why:'"I would have to ask my supervisor for approval, and I cannot promise the answer."'}
+]},
+writing:{prompt:'اكتب 4 جمل ترفض فيها طلب عميل بلطف وتقترح بديل.',model:'I understand you would like a full refund, and I am sorry for the trouble. I am afraid our policy only allows a refund within 14 days, so I am not able to do that today. What I can do is book a free repair under the warranty. Would that work for you?'},
+speaking:['Refuse a late refund politely and offer one alternative.','Explain a policy using "I\'m afraid…" and "What I can do is…".','Tell a customer that a fee cannot be waived today.']
+},
+{
+title:'Numbers, money and addresses accurately', titleAr:'أرقام وفلوس وعناوين بدقة',
+vocab:[
+{en:'invoice',ar:'فاتورة',ex:'The invoice was sent on Monday.'},
+{en:'balance',ar:'الرصيد المستحق',ex:'Your balance is 1,250 pounds.'},
+{en:'installment',ar:'قسط',ex:'You can pay in three installments.'},
+{en:'transfer',ar:'تحويل',ex:'I made a bank transfer yesterday.'},
+{en:'reference',ar:'مرجع',ex:'Please use this reference for the payment.'},
+{en:'currency',ar:'عملة',ex:'The price is in a different currency.'},
+{en:'postcode',ar:'رمز بريدي',ex:'Could you confirm the postcode?'},
+{en:'flat / apartment',ar:'شقة',ex:'Flat 4B, second floor.'},
+{en:'amount',ar:'مبلغ',ex:'The amount is not correct.'},
+{en:'due',ar:'مستحق (تاريخ)',ex:'The payment is due on the 15th.'}
+],
+grammar:{title:'Saying large numbers, money and dates', ar:'الأرقام الكبيرة: 1,250 = one thousand two hundred and fifty. 12,500 = twelve thousand five hundred. التواريخ: the fifteenth of March أو March the fifteenth. الأموال: £1,250 = one thousand two hundred and fifty pounds (من غير "pounds" جمع). والعناوين: Flat 4B = "flat four B".',
+examples:['The balance is one thousand two hundred and fifty pounds.','The payment is due on the fifteenth of March.','Flat four B, second floor.'],
+tip:'لما تاخد رقم كارت أو حساب، قسّمه مجموعات وقوله للعميل يسمعه: "So that is 4-5-2-1, space, 8-8-0-2."'},
+reading:{title:'A balance that looks wrong', text:'"My invoice says one thousand two hundred and fifty pounds, but my plan is nine hundred pounds." "Let me check. I can see a charge of three hundred and fifty pounds on the fourteenth of February. That looks like a late payment fee and an installment that was taken twice." "I did not agree to that." "You are right, and I apologise. I will reverse the duplicated installment today, which brings the balance to nine hundred pounds, and I will ask for the late fee to be waived because the delay was on our side. The corrected invoice will be with you within one working day."', qs:[
+{q:'What two problems does the agent find?',opts:['A late payment fee and a duplicated installment','A wrong address and a missing invoice','Two cancelled cards'],a:0,why:'"a late payment fee and an installment that was taken twice."'},
+{q:'What will the balance be after the correction?',opts:['Nine hundred pounds','One thousand two hundred and fifty pounds','Three hundred and fifty pounds'],a:0,why:'"which brings the balance to nine hundred pounds."'},
+{q:'Why is the late fee going to be waived?',opts:['The delay was the company\'s fault','The customer is a new customer','It is a holiday offer'],a:0,why:'"because the delay was on our side."'}
+]},
+writing:{prompt:'اكتب 4 جمل فيها أرقام: فاتورة، مبلغ مدفوع، تاريخ استحقاق، ورقم مرجعي.',model:'Your invoice for one thousand two hundred and fifty pounds was sent on the third of March. We received a payment of nine hundred pounds on the tenth. The remaining balance of three hundred and fifty pounds is due on the fifteenth of March. Please use reference 4-4-7-2 when you pay.'},
+speaking:['Read these aloud: 1,250 / 12,500 / £89.99 / 15 March 2027.','Give an address over the phone: flat, building, street, city.','Confirm a payment amount and a due date back to a customer.']
+},
+{
+title:'Saying no without losing the customer', titleAr:'تقول لأ من غير ما تخسر العميل',
+vocab:[
+{en:'unfortunately',ar:'للأسف',ex:'Unfortunately, that is not possible today.'},
+{en:'alternative',ar:'بديل',ex:'Let me offer you an alternative.'},
+{en:'consider',ar:'يفكر في',ex:'Would you consider a replacement?'},
+{en:'meet you halfway',ar:'نوصّل لحل وسط',ex:'I can meet you halfway on the fee.'},
+{en:'goodwill',ar:'مجاملة / حسن نية',ex:'As a gesture of goodwill, we can waive the fee.'},
+{en:'as a one-off',ar:'كاستثناء لمرة واحدة',ex:'I can do this as a one-off.'},
+{en:'however',ar:'لكن / ومع ذلك',ex:'However, I need approval first.'},
+{en:'expectation',ar:'توقع',ex:'I understand your expectation.'},
+{en:'options',ar:'خيارات',ex:'Let me give you two options.'},
+{en:'prefer',ar:'يفضّل',ex:'Which option would you prefer?'}
+],
+grammar:{title:'Softening and conditionals for negotiation', ar:'الرفض اللين بيستخدم: I\'m afraid… / Unfortunately… / What I can do is… . وللتفاوض: If you…, I can… (الشرط الأول). وبنقدّم اختيارين بدل رفض واحد: "You have two options: …".',
+examples:['I\'m afraid I can\'t extend the deadline, but I can offer you two options.','If you accept a replacement today, I can waive the delivery fee.','Unfortunately, that is not something I am able to do.'],
+tip:'متبدأش الجملة بـ No. ابدأ بـ "I understand" وبعدين "Unfortunately…" وبعدين الحل.'},
+reading:{title:'Two options instead of no', text:'"I want the full refund and I want it today." "I understand, and I am sorry the product did not work for you. Unfortunately, refunds are processed by the finance team and they take five working days, so I cannot make it today. What I can do is give you two options. Option one: I start the refund now and send you a written confirmation today. Option two: I send a replacement today with free delivery, and you keep the refund option open for seven days. Which would you prefer?" "Option two."', qs:[
+{q:'Why can\'t the agent refund today?',opts:['Finance processes refunds in five working days','The customer has no receipt','Refunds are not allowed'],a:0,why:'"refunds are processed by the finance team and they take five working days."'},
+{q:'What makes option two attractive?',opts:['A replacement with free delivery and the refund option kept open','A bigger refund','A free upgrade for a year'],a:0,why:'"I send a replacement today with free delivery, and you keep the refund option open for seven days."'},
+{q:'How does the agent close the call?',opts:['Asks which option the customer prefers','Ends the call','Repeats the policy'],a:0,why:'"Which would you prefer?" puts the choice back with the customer.'}
+]},
+writing:{prompt:'اكتب 5 جمل: عميل عايز حاجة مش ممكنة، اعترف بمشكلته، اعتذر، قدم خيارين، اسأله يفضل إيه.',model:'I understand you wanted the refund today, and I am sorry we could not do that. Unfortunately, the finance team needs five working days for every refund. What I can do is give you two options. I can start the refund now and confirm it in writing today, or I can send a replacement today with free delivery. Which option would you prefer?'},
+speaking:['Say no to an impossible request using two soft phrases.','Offer two options and ask the customer to choose.','Negotiate: offer free delivery if the customer accepts a replacement.']
+},
+{
+title:'Troubleshooting and escalation', titleAr:'حل المشاكل والتصعيد',
+vocab:[
+{en:'troubleshoot',ar:'يحل مشكلة خطوة خطوة',ex:'Let me troubleshoot that with you.'},
+{en:'issue',ar:'مشكلة',ex:'We are aware of this issue.'},
+{en:'error message',ar:'رسالة خطأ',ex:'What does the error message say?'},
+{en:'restart',ar:'يعيد التشغيل',ex:'Could you restart the app, please?'},
+{en:'connection',ar:'اتصال',ex:'The connection dropped during the call.'},
+{en:'escalate',ar:'يصعّد',ex:'I am escalating this to level two.'},
+{en:'technician',ar:'فني',ex:'A technician will call you back.'},
+{en:'logged',ar:'متسجل',ex:'I have logged the issue on your account.'},
+{en:'workaround',ar:'حل مؤقت',ex:'There is a workaround for now.'},
+{en:'resolve',ar:'يحل نهائياً',ex:'We expect to resolve it by tomorrow.'}
+],
+grammar:{title:'Passive voice for technical updates', ar:'في التذاكر والتحديثات التقنية بنستخدم المبني للمجهول: The issue has been logged. The case was escalated. It will be resolved tomorrow. التكوين: be + التصريف الثالث.',
+examples:['The issue has been logged on your account.','Your case was escalated to the technical team.','It will be resolved within 24 hours.'],
+tip:'المبني للمجهول بيركّز على المشكلة مش على الشخص، وده أهدى في المكالمات: "A refund has been issued" أحسن من "I issued a refund".'},
+reading:{title:'A technical case', text:'"The app keeps closing when I try to pay." "I am sorry about that. Let me troubleshoot with you. First, could you tell me what the error message says?" "It says connection failed." "Thank you. That usually means the payment page is losing the connection. Could you try again on mobile data instead of Wi-Fi?" "Same problem." "Then this needs the technical team. I have logged the issue on your account and escalated it as a priority case. You will receive an email when it is resolved, and a technician will call you within 24 hours. In the meantime, you can pay through the website, which works normally."', qs:[
+{q:'What does the agent ask the customer to do first?',opts:['Read the error message','Reinstall the app','Pay by card'],a:0,why:'"First, could you tell me what the error message says?"'},
+{q:'What is the workaround offered?',opts:['Paying through the website','Waiting a week','Using another account'],a:0,why:'"you can pay through the website, which works normally."'},
+{q:'What does "escalated it as a priority case" mean here?',opts:['It was moved to a higher support level and marked urgent','It was cancelled','It was sent to the customer'],a:0,why:'Escalating moves the case to a higher team and flags its urgency.'}
+]},
+writing:{prompt:'اكتب 5 جمل تحديث تذاكر: المشكلة، اللي جربته، التصعيد، الحل المؤقت، والوقت المتوقع.',model:'The app closes when the customer tries to pay. I asked the customer to read the error message and to try mobile data instead of Wi-Fi. The issue has been logged and escalated as a priority case. As a workaround, the customer can pay through the website. A technician will call within 24 hours.'},
+speaking:['Walk a customer through two troubleshooting steps.','Explain an escalation using passive voice.','Offer a workaround and set a realistic follow-up time.']
+},
+{
+title:'The job interview', titleAr:'مقابلة شغل الكول سنتر',
+vocab:[
+{en:'experience',ar:'خبرة',ex:'I have one year of experience in customer service.'},
+{en:'strength',ar:'نقطة قوة',ex:'My main strength is patience.'},
+{en:'weakness',ar:'نقطة ضعف',ex:'One weakness is that I speak too fast.'},
+{en:'handle pressure',ar:'يتحمل الضغط',ex:'I can handle pressure well.'},
+{en:'multitask',ar:'يعمل أكتر من حاجة في نفس الوقت',ex:'I can multitask during calls.'},
+{en:'achieve',ar:'يحقق',ex:'I achieved my monthly target.'},
+{en:'improve',ar:'يحسّن',ex:'I am improving my English every day.'},
+{en:'available to start',ar:'متاح للبدء',ex:'I am available to start immediately.'},
+{en:'shift pattern',ar:'نظام الورديات',ex:'I am comfortable with any shift pattern.'},
+{en:'looking for',ar:'بيدور على',ex:'I am looking for a role where I can grow.'}
+],
+grammar:{title:'Present perfect vs past simple in interviews', ar:'Present perfect (have + التصريف الثالث) للخبرة اللي مستمرة أو من غير وقت محدد: I have worked in customer service for a year. والماضي البسيط لوقت محدد خلص: I worked in a call center in 2024. الفرق مهم جداً في المقابلة.',
+examples:['I have worked in customer service for one year.','I studied information systems at Suez University.','I have improved my English a lot this year.'],
+tip:'استخدم STAR في الإجابة: Situation, Task, Action, Result. مثال قصير أقوى من كلام عام.'},
+reading:{title:'Interview answers that work', text:'"Why do you want this job?" "I am in my final year of information systems, and I want to build a career in customer support. I have practised English every day for the last two months, and I have handled pressure well during exams and group projects. Last term I organised a team of four students to finish a project two days early, so I know how to plan and communicate. I am available for any shift pattern and I can start immediately."', qs:[
+{q:'Which tense does the candidate use for experience with no fixed date?',opts:['Present perfect: "I have practised"','Past simple: "I practised"','Future: "I will practise"'],a:0,why:'"I have practised English every day for the last two months."'},
+{q:'What concrete example does the candidate give?',opts:['Organising a team of four to finish early','Winning a competition','Working abroad'],a:0,why:'"Last term I organised a team of four students to finish a project two days early."'},
+{q:'Why is the example stronger than saying "I am good at teamwork"?',opts:['It gives evidence instead of a claim','It is longer','It uses difficult words'],a:0,why:'A specific result shows the skill instead of just asserting it.'}
+]},
+writing:{prompt:'اكتب 5 جمل إجابة على "Tell me about yourself" لوظيفة كول سنتر.',model:'I am in my final year of information systems at Suez University. I have practised English every day for two months, and I have worked on two group projects where I handled the communication. My main strength is patience: I stay calm when someone is upset. I am looking for a call center role where I can use English and grow. I am available to start immediately and I can work any shift pattern.'},
+speaking:['Answer "Tell me about yourself" in 45 seconds.','Describe one strength with a short STAR example.','Answer "Why should we hire you?" in three sentences.']
+}
+]});
+
+LEVELS.push({
+id:'C1', ar:'متقدم', desc:'مكالمات معقدة: تفاوض، نبرة، أولويات، محادثات صعبة، إيميلات متابعة، وتعبيرات طبيعية.',
+units:[
+{
+title:'Complex complaints and negotiation', titleAr:'شكاوى معقدة وتفاوض',
+vocab:[
+{en:'compromise',ar:'حل وسط',ex:'Let us find a compromise.'},
+{en:'goodwill gesture',ar:'لفتة طيبة',ex:'As a goodwill gesture, we will cover the delivery.'},
+{en:'escalation path',ar:'مسار التصعيد',ex:'If this is not resolved, the escalation path is a formal complaint.'},
+{en:'binding',ar:'ملزم',ex:'What I say on this call is not binding until it is in writing.'},
+{en:'commitment',ar:'التزام',ex:'I can make that commitment today.'},
+{en:'unreasonable',ar:'غير منطقي',ex:'I understand the request, but that would be unreasonable for us.'},
+{en:'acknowledge',ar:'يعترف بـ',ex:'I acknowledge the delay was our mistake.'},
+{en:'reassure',ar:'يطمّن',ex:'Let me reassure you about the timeline.'},
+{en:'root cause',ar:'السبب الأساسي',ex:'The root cause was a system update.'},
+{en:'safeguard',ar:'ضمانة',ex:'I will add a safeguard so this does not happen again.'}
+],
+grammar:{title:'Second conditional and hedging in negotiation', ar:'التفاوض المهني بيستخدم: If + past simple, would + مصدر (الشرط التاني) لاقتراح افتراضي: If we covered the delivery, would that work for you?. وبنخفف الكلام بـ hedging: I would suggest…, It might be worth…, I am not sure that would be possible.',
+examples:['If we offered a replacement instead, would that work for you?','I would suggest we split the cost.','I am not sure a full refund would be possible, but I can check.'],
+tip:'الـ hedging بيحميك: متوعدش بحاجة مش مقدر عليها، وقول "I will check" بدل "I will do it".'},
+reading:{title:'Negotiating a fair outcome', text:'"I have lost three days of work because of this. I want compensation." "I acknowledge that the delay was our mistake, and I am sorry. Let me be clear about what I can and cannot do on this call. I cannot authorise a payment for lost earnings, because that is outside our policy and I would be making a promise I cannot keep. What I can do is this: I can refund the full delivery cost, I can add a credit to your account as a goodwill gesture, and I can send you a written summary today so you have everything in one place. If that is not enough, I will log a formal complaint, and it will be reviewed by a manager within two working days. Would the first option work for you?"', qs:[
+{q:'How does the agent handle the request he cannot meet?',opts:['States the limit plainly and offers what he can do','Promises to try and ends the call','Transfers the call immediately'],a:0,why:'He says clearly that a payment for lost earnings is outside policy, then offers three concrete actions.'},
+{q:'Why does the agent avoid promising compensation for lost earnings?',opts:['It would be a promise he cannot keep','He does not believe the customer','It is too expensive for the customer'],a:0,why:'"that is outside our policy and I would be making a promise I cannot keep."'},
+{q:'What does the agent offer as the alternative route?',opts:['A formal complaint reviewed within two working days','A second phone call','A different department'],a:0,why:'"I will log a formal complaint, and it will be reviewed by a manager within two working days."'}
+]},
+writing:{prompt:'اكتب 6 جمل لتفاوض مع عميل عايز تعويض أكبر من المسموح: اعترف، حدد الحدود، قدم بديل، اقترح مسار تصعيد.',model:'I acknowledge the delay was our mistake, and I am sorry for the impact on your work. I want to be clear about what I can do today. I cannot authorise compensation for lost earnings, because that is outside our policy and I would be making a promise I cannot keep. What I can do is refund the delivery cost in full and add a goodwill credit to your account. If that does not feel fair, I will log a formal complaint for a manager to review within two working days. Would the first option work for you?'},
+speaking:['Negotiate a compromise using "If we…, would that work for you?".','State a limit clearly without sounding cold.','Offer a formal escalation route and set a review time.']
+},
+{
+title:'Tone, register and empathy', titleAr:'النبرة والأسلوب والتعاطف',
+vocab:[
+{en:'register',ar:'مستوى الأسلوب (رسمي/ودي)',ex:'Use a formal register with new customers.'},
+{en:'empathy',ar:'تعاطف',ex:'Empathy calms people faster than explanations.'},
+{en:'that sounds frustrating',ar:'ده يبدو محبط',ex:'That sounds frustrating, and I understand.'},
+{en:'I appreciate',ar:'أنا مقدّر',ex:'I appreciate your patience.'},
+{en:'to be honest',ar:'بصراحة',ex:'To be honest, that is a long delay.'},
+{en:'with respect',ar:'مع احترامي',ex:'With respect, that is not what I was told.'},
+{en:'understatement',ar:'تهوين',ex:'"A small delay" was an understatement.'},
+{en:'condescending',ar:'متعالي',ex:'Avoid sounding condescending.'},
+{en:'straightforward',ar:'مباشر وواضح',ex:'Let me be straightforward with you.'},
+{en:'rapport',ar:'علاقة طيبة',ex:'Small talk builds rapport quickly.'}
+],
+grammar:{title:'Empathy + action (the two-part response)', ar:'الرد المحترف بيبقى جزئين: تعاطف + فعل. التعاطف: "That sounds frustrating" / "I can see why that is annoying". الفعل: "Here is what I will do…". ومتقولش "I understand" لوحدها بدون فعل، بتبان مكررة ومش مقنعة.',
+examples:['That sounds frustrating. Here is what I will do: I will check the account now.','I appreciate you explaining that so clearly.','I can see why the wait felt too long.'],
+tip:'تجنب العبارات اللي بتحسس العميل إنه غلط: "You should have…", "As I already said…", "Calm down".'},
+reading:{title:'Two ways to say the same thing', text:'Two agents answer the same customer. The first says: "As I already said, the system is down. You should have called earlier." The second says: "I can see why this is frustrating, especially after calling twice. The system is down at the moment, so I cannot complete the change today. Here is what I will do: I will keep your case open, and I will call you as soon as the system is back, which should be within two hours." Same facts, different outcome: the first customer asks for a manager, the second stays on the line.', qs:[
+{q:'What makes the first answer fail?',opts:['It blames the customer and repeats a policy','It is too short','It is too formal'],a:0,why:'"You should have called earlier" and "As I already said" blame and dismiss the customer.'},
+{q:'What structure does the second answer use?',opts:['Empathy first, then a concrete action','An apology, then a policy','A joke, then a transfer'],a:0,why:'It acknowledges the feeling, explains the limit, and promises a specific action and time.'},
+{q:'What is the practical result of the second answer?',opts:['The customer stays on the line','The customer gets a refund','The call is transferred'],a:0,why:'The text says the second customer stays on the line.'}
+]},
+writing:{prompt:'اكتب 5 جمل رد على عميل بيقول إنه اتصل مرتين ومحدش رد عليه، بنبرة محترمة وفعل واضح.',model:'I can see why this is frustrating, especially after calling twice. You are right that we should have answered. I have checked your case and it is still open with the technical team. Here is what I will do: I will keep it with me, and I will call you with an update before six today. Would that number be the best one to reach you on?'},
+speaking:['Respond with empathy and one action to a customer who says "nobody cares".','Correct a misunderstanding without saying "you are wrong".','Soften a refusal using "to be honest" and "with respect".']
+},
+{
+title:'Prioritising and handling multiple issues', titleAr:'ترتيب الأولويات وأكتر من مشكلة',
+vocab:[
+{en:'priority',ar:'أولوية',ex:'Let us agree on the priority first.'},
+{en:'urgent',ar:'عاجل',ex:'This is urgent, but it is not an emergency.'},
+{en:'separate',ar:'منفصل',ex:'Let us keep the two issues separate.'},
+{en:'in the meantime',ar:'في الوقت ده',ex:'In the meantime, you can use the website.'},
+{en:'outstanding',ar:'لسه معلّق',ex:'We have two outstanding items.'},
+{en:'recap',ar:'تلخيص سريع',ex:'Let me recap what we agreed.'},
+{en:'action point',ar:'نقطة تنفيذ',ex:'The action points are on your account.'},
+{en:'timeframe',ar:'إطار زمني',ex:'What timeframe works for you?'},
+{en:'dependencies',ar:'ارتباطات / حاجات متوقفة على غيرها',ex:'The courier is a dependency here.'},
+{en:'log',ar:'يسجّل',ex:'I will log both issues separately.'}
+],
+grammar:{title:'Cohesion and signposting', ar:'في المكالمة الطويلة بنستخدم علامات تنظيم: Firstly / Secondly / As for the delivery / Regarding the invoice / Before I forget / To sum up. وبنختم بـ recap: "So, to recap: …". ده بيمنع اللبس ويخلي العميل حاسس إن كل حاجة اتسجلت.',
+examples:['Regarding the invoice, that is already corrected.','To recap: the refund is started and the courier will call tomorrow.','As for the second issue, I will log it separately.'],
+tip:'قبل ما تقفل المكالمة، لخّص في 20 ثانية: "So, to recap, three things: …".'},
+reading:{title:'One call, three problems', text:'"I have three problems, and I am not sure where to start." "Let us take them one at a time. What is the most urgent for you?" "The card was charged twice." "Then we start there. I can see the duplicate charge, and I will raise the refund now. Regarding the app that keeps closing, I will log it separately, because it needs the technical team. As for the delivery address, I can change that today, but only before the parcel leaves the warehouse. To recap: the refund is started, the app issue is logged, and I will confirm the address change in an email within one hour. Does that cover everything?"', qs:[
+{q:'How does the agent decide what to handle first?',opts:['Asks the customer what is most urgent','Follows the order the customer mentioned them','Starts with the easiest'],a:0,why:'"What is the most urgent for you?"'},
+{q:'Why does the address change have a time limit?',opts:['It can only be changed before the parcel leaves the warehouse','It is a weekend','The system is down'],a:0,why:'"only before the parcel leaves the warehouse."'},
+{q:'What does the recap at the end do?',opts:['Confirms what was agreed and invites correction','Ends the call politely','Repeats the policy'],a:0,why:'The recap summarises three actions and asks "Does that cover everything?".'}
+]},
+writing:{prompt:'اكتب 6 جمل تلخّص مكالمة فيها 3 مشاكل: الأولوية، اللي هتعمله في كل واحدة، والملخص.',model:'Let us take the three issues one at a time. The most urgent is the duplicate charge, so I have started the refund for that. Regarding the app, I have logged it with the technical team and you will get an email when it is fixed. As for the address, I can change it today if the parcel has not left the warehouse. In the meantime, you can track the order from your account. To recap: the refund is started, the app issue is logged, and I will confirm the address in writing within one hour.'},
+speaking:['Ask a customer to prioritise three issues.','Signpost through a call using firstly, regarding, as for.','Recap a call in 20 seconds with three action points.']
+},
+{
+title:'Difficult conversations and boundaries', titleAr:'محادثات صعبة وحدود',
+vocab:[
+{en:'boundary',ar:'حد',ex:'I need to set a boundary in this call.'},
+{en:'abusive',ar:'مسيء / بيسَب',ex:'The language became abusive.'},
+{en:'warning',ar:'تحذير',ex:'I gave one clear warning.'},
+{en:'terminate',ar:'ينهي (المكالمة)',ex:'I may have to terminate the call.'},
+{en:'policy allows',ar:'السياسة بتسمح',ex:'Our policy allows me to end a call if the language is abusive.'},
+{en:'debt',ar:'دين / مبلغ مستحق',ex:'The debt has been passed to us.'},
+{en:'hardship',ar:'ضيق مادي',ex:'If you are in hardship, we can arrange a plan.'},
+{en:'installment plan',ar:'خطة أقساط',ex:'An installment plan spreads the amount.'},
+{en:'escalate',ar:'يصرّح للمسؤول',ex:'I will escalate this to a supervisor.'},
+{en:'remain professional',ar:'يفضل محترف',ex:'I will remain professional throughout.'}
+],
+grammar:{title:'Modal perfects and firm-but-polite language', ar:'لما نتكلم عن حاجة كان لازم تحصل: should have + التصريف الثالث: You should have received an email. وللاحتمال في الماضي: may have, might have. وللحدود: "If you continue, I will have to end the call" (شرط + will).',
+examples:['You should have received a confirmation email on Monday.','The payment may have been taken twice.','If the language continues, I will have to end this call.'],
+tip:'الحد لازم يكون واضح ومرة واحدة، وبعدين تنفّذه بهدوء. التحذير المتكرر بيفقد قيمته.'},
+reading:{title:'Setting a boundary', text:'"You people are useless. This is a joke." "I want to help you with the payment plan, and I will stay on the line as long as we can speak respectfully. If the language continues, I will have to end the call and continue by email instead." "Fine. Sorry." "Thank you. Now, you mentioned the amount is difficult this month. If you are in hardship, we can spread the balance over six months, and the first payment would be at the end of the month. Would that be manageable?" "Maybe." "Let me send you the plan in writing so you can read it before you decide."', qs:[
+{q:'How many warnings does the agent give?',opts:['One clear warning','Three warnings','None'],a:0,why:'One clear statement of the limit, then the agent moves on.'},
+{q:'What does the agent offer instead of arguing?',opts:['An installment plan over six months','A discount','A transfer'],a:0,why:'"we can spread the balance over six months."'},
+{q:'Why does the agent offer the plan in writing?',opts:['So the customer can read it before deciding','Because the call is recorded','Because the system is down'],a:0,why:'"Let me send you the plan in writing so you can read it before you decide."'}
+]},
+writing:{prompt:'اكتب 5 جمل: عميل بيسَب على التليفون، حطّ حد بهدوء، وبعدين رجع للمشكلة المالية بحل.',model:'I want to help you with the payment, and I will stay on the line as long as we speak respectfully. If the language continues, I will end the call and continue by email. Thank you for understanding. You mentioned the amount is difficult this month, so let me offer a plan: we can spread the balance over six months with the first payment at the end of the month. I will send that plan in writing so you can read it before deciding.'},
+speaking:['Set a boundary once, calmly, and then return to the issue.','Explain an installment plan in four sentences.','Offer to continue a difficult conversation in writing.']
+},
+{
+title:'Writing the follow-up', titleAr:'كتابة إيميل المتابعة',
+vocab:[
+{en:'further to our call',ar:'بالإشارة لمكالمتنا',ex:'Further to our call today, here is a summary.'},
+{en:'as discussed',ar:'زي ما اتفقنا',ex:'As discussed, the refund has been started.'},
+{en:'summary',ar:'ملخص',ex:'Please find a summary below.'},
+{en:'in writing',ar:'كتابةً',ex:'I am confirming this in writing.'},
+{en:'attached',ar:'مرفق',ex:'The form is attached.'},
+{en:'do not hesitate',ar:'متترددش',ex:'Please do not hesitate to contact me.'},
+{en:'reference',ar:'مرجع',ex:'Your reference is CS-4472.'},
+{en:'kind regards',ar:'مع أطيب التحيات',ex:'Kind regards, Osama'}, 
+{en:'clarify',ar:'يوضح',ex:'I would like to clarify one point.'},
+{en:'next steps',ar:'الخطوات الجاية',ex:'The next steps are listed below.'}
+],
+grammar:{title:'Formal email structure', ar:'إيميل الشغل: تحية (Dear Ms. X / Hello Sara) → جملة افتتاحية (Further to our call today…) → ملخص بالنقط → الخطوات الجاية والوقت → إغلاق (Kind regards). جمل قصيرة، ونقط بدل باراجراف طويل.',
+examples:['Further to our call today, I am confirming what we agreed.','Next steps: (1) the refund will be issued within five working days.','If anything is unclear, please reply to this email.'],
+tip:'متكتبش "I hope you are fine" في إيميل شغل رسمي، ادخل في الموضوع: "Further to our call…".'},
+reading:{title:'A follow-up email', text:'Subject: Summary of our call — reference CS-4472. Hello Sara, Further to our call today, I am confirming the points we agreed. The duplicate charge of 350 pounds has been raised for refund and will be returned to your card within five working days. The app issue has been logged with the technical team, and you will receive an email when it is resolved. As discussed, I have also changed the delivery address on your order. Next steps: the refund will appear on your statement, and the courier will contact you before delivery. If anything is unclear, please reply to this email and I will help. Kind regards, Osama Aed, Customer Support.', qs:[
+{q:'What does the email confirm?',opts:['A refund, a logged technical issue and an address change','A new order','A cancelled account'],a:0,why:'All three are listed in the summary.'},
+{q:'Which phrase opens the email professionally?',opts:['"Further to our call today"','"I hope you are fine"','"Hi, listen"'],a:0,why:'"Further to our call today" is the standard professional opening for a follow-up.'},
+{q:'What information would a reader need to quote when replying?',opts:['The reference number CS-4472','The agent\'s shift','The delivery fee'],a:0,why:'The subject line and body carry the reference CS-4472.'}
+]},
+writing:{prompt:'اكتب إيميل متابعة قصير (6-8 جمل) بعد مكالمة: ملخص، خطوات جاية، مرجع.',model:'Subject: Summary of our call — reference CS-4472. Hello Sara, Further to our call today, I am confirming the points we agreed. Your duplicate charge has been raised for refund and will be returned within five working days. The technical issue with the app has been logged, and you will receive an email when it is resolved. Next steps: the refund will appear on your statement, and the courier will contact you before delivery. If anything is unclear, please reply to this email. Kind regards, Osama Aed'},
+speaking:['Read your follow-up email aloud as if leaving a voicemail summary.','Explain the next steps in a call before sending the email.','Say the reference number and the timeframe clearly.']
+},
+{
+title:'Natural work English: idioms and phrasal verbs', titleAr:'إنجليزي طبيعي: تعبيرات وأفعال مركبة',
+vocab:[
+{en:'follow up',ar:'يتابع',ex:'I will follow up with the courier.'},
+{en:'sort out',ar:'يحل / يرتب',ex:'We will sort this out today.'},
+{en:'get back to',ar:'يرجع لـ (بالرد)',ex:'I will get back to you by noon.'},
+{en:'run out of',ar:'يخلص منه',ex:'We have run out of that model.'},
+{en:'look into',ar:'يبحث في',ex:'I will look into it and call you back.'},
+{en:'on the same page',ar:'فاهمين نفس الحاجة',ex:'Let us make sure we are on the same page.'},
+{en:'in the loop',ar:'متابع للموضوع',ex:'I will keep you in the loop.'},
+{en:'up to speed',ar:'بقى فاهم الوضع',ex:'Let me bring you up to speed.'},
+{en:'a heads-up',ar:'تنبيه مسبق',ex:'Thanks for the heads-up.'},
+{en:'backlog',ar:'شغل متراكم',ex:'We have a backlog of emails.'}
+],
+grammar:{title:'Phrasal verbs: separable or not', ar:'بعض الأفعال المركبة بينفصل الضمير منها: sort it out / follow it up / look into it. وبعضها مبيتفصلش: get back to someone, run out of something. في الشغل الرسمي، الأفعال المركبة مقبولة شفهياً، بس في الإيميل الرسمي الأفضل الفعل العادي: follow up → investigate.',
+examples:['I will sort it out today.','I will look into it and get back to you.','We have run out of the black model.'],
+tip:'في المكالمة: "I will sort that out for you" أدفأ من "I will process it". وفي الإيميل: "I will investigate".'},
+reading:{title:'A quick internal chat', text:'"Quick heads-up: the customer in flat 4B is still waiting. Have you looked into the courier issue?" "Yes, I sorted it out this morning. The courier had run out of vans in that area, so I moved the delivery to tomorrow and kept the customer in the loop." "Great. Can you follow up with the refund team too? There is a backlog." "I will get back to you on that by noon. Let us make sure we are on the same page before the handover."', qs:[
+{q:'What caused the delivery problem?',opts:['The courier had run out of vans','The address was wrong','The customer cancelled'],a:0,why:'"The courier had run out of vans in that area."'},
+{q:'What does "kept the customer in the loop" mean?',opts:['Kept the customer updated','Called the customer once','Closed the case'],a:0,why:'It means keeping them informed throughout.'},
+{q:'When will the agent get back about the refund team?',opts:['By noon','Tomorrow','Next week'],a:0,why:'"I will get back to you on that by noon."'}
+]},
+writing:{prompt:'اكتب 5 جمل لزميلك عن شغل النهاردة بأفعال مركبة (follow up, sort out, get back to, look into).',model:'Quick heads-up: I have sorted out the courier issue for flat 4B. I looked into the duplicate charge and raised the refund. I will follow up with the technical team this afternoon, and I will get back to you by noon with an update. Please keep the customer in the loop if anything changes.'},
+speaking:['Use three phrasal verbs to describe your last working day.','Give a colleague a heads-up about a problem.','Say you will look into something and get back with a time.']
+}
+]});
+
+LEVELS.push({
+id:'C2', ar:'متمكن', desc:'مستوى احترافي: إقناع، دقة لغوية، تواصل بين الثقافات، عرض أرقام، وتغذية راجعة.',
+units:[
+{
+title:'Persuasion and high-stakes calls', titleAr:'الإقناع والمكالمات الحساسة',
+vocab:[
+{en:'leverage',ar:'نقطة قوة تستخدمها',ex:'Our delivery record is our strongest leverage.'},
+{en:'trade-off',ar:'مقايضة (مكسب مقابل خسارة)',ex:'Every option has a trade-off.'},
+{en:'concede',ar:'يعترف بنقطة للطرف التاني',ex:'I am happy to concede that point.'},
+{en:'undermine',ar:'يقوّض',ex:'A late promise would undermine trust.'},
+{en:'precedent',ar:'سابقة',ex:'That would set a difficult precedent.'},
+{en:'discretion',ar:'تقدير شخصي (صلاحية)',ex:'I have limited discretion on the fee.'},
+{en:'on record',ar:'مسجّل',ex:'I want this on record.'},
+{en:'regulatory',ar:'تنظيمي / رقابي',ex:'That is a regulatory requirement.'},
+{en:'obligation',ar:'التزام',ex:'We have a legal obligation to report it.'},
+{en:'outcome',ar:'نتيجة نهائية',ex:'Let us focus on the outcome you need.'}
+],
+grammar:{title:'Concession and counter-argument', ar:'الإقناع المحترف: اعترف بنقطة الخصم (While I understand…, Admittedly…) وبعدين قابلها (however, that said, even so). وبنستخدم also inversion بعد التعبيرات السلبية للتأكيد: Not only did we refund the fee, but we also… .',
+examples:['While I understand the frustration, the policy exists to protect customers.','Admittedly, the delay was long. That said, we did keep you informed.','Not only have we refunded the fee, but we have also added a credit.'],
+tip:'الجملة اللي بتقنع هي اللي فيها رقم: "98% of these cases are resolved in 24 hours" أقوى من "we are very fast".'},
+reading:{title:'The call that needed a decision', text:'"I want the fee removed, and I want it done today." "I understand, and I will be straight with you about the trade-off. I have limited discretion on the fee: I can remove it once, as a goodwill gesture, and I can confirm that in writing today. What I cannot do is set a precedent for every future late payment, because the fee funds the reminder service that keeps accounts from defaulting. While I appreciate that is not the answer you wanted, it does mean you get a clean resolution today with no further cost. Would you like me to send that confirmation now?"', qs:[
+{q:'How does the agent frame the refusal?',opts:['As a trade-off between today\'s resolution and a general precedent','As a company rule with no reason','As the customer\'s fault'],a:0,why:'He explains the limit, the reason behind the fee, and what the customer gets today.'},
+{q:'What does the agent offer that is within his discretion?',opts:['Removing the fee once and confirming it in writing','Cancelling the account','Removing all future fees'],a:0,why:'"I can remove it once, as a goodwill gesture, and I can confirm that in writing today."'},
+{q:'Which phrase concedes the customer\'s position?',opts:['"While I appreciate that is not the answer you wanted"','"You should have paid earlier"','"That is our policy"'],a:0,why:'It acknowledges the disappointment before restating the outcome.'}
+]},
+writing:{prompt:'اكتب 6 جمل رد على عميل بيطلب استثناء من سياسة: اعترف، وضّح الحد والسبب، قدم اللي تقدر عليه، واقفل بسؤال.',model:'I understand what you are asking for, and I want to be straightforward with you. I have some discretion here, but not unlimited: I can remove the fee once as a goodwill gesture, and I can confirm it in writing today. What I cannot do is promise the same for every future late payment, because the fee funds the reminder service that protects your account. While that may not be the answer you hoped for, it does give you a clean resolution today. Would you like me to send the confirmation now?'},
+speaking:['Concede a point, then counter it, in two sentences.','Present a limit as a trade-off rather than a refusal.','Close a negotiation by asking for a decision.']
+},
+{
+title:'Precision: word choice that changes meaning', titleAr:'الدقة: الكلمة اللي بتغيّر المعنى',
+vocab:[
+{en:'ensure',ar:'يضمن (يتأكد)',ex:'I will ensure the email is sent today.'},
+{en:'assure',ar:'يطمّن (شخص)',ex:'I can assure you it will be fixed.'},
+{en:'imply',ar:'يوحي',ex:'I did not mean to imply that.'},
+{en:'clarify',ar:'يوضح',ex:'Let me clarify what I meant.'},
+{en:'approximately',ar:'تقريباً',ex:'It takes approximately two hours.'},
+{en:'strictly',ar:'بشكل صارم',ex:'Strictly speaking, that is not covered.'},
+{en:'may',ar:'قد / ممكن',ex:'The refund may take longer.'},
+{en:'will',ar:'هيحصل (أكيد)',ex:'The refund will be issued today.'},
+{en:'typically',ar:'في العادة',ex:'Refunds typically take five days.'},
+{en:'in writing',ar:'كتابةً',ex:'I need that in writing.'}
+],
+grammar:{title:'Precision with modals and adverbs', ar:'الفرق بين will (أكيد) و may/might (احتمال) و typically (عادةً) هو الفرق بين وعد وإحباط. في الشغل: متستخدمش will إلا لو مضمون. وكلمة ensure للفعل اللي انت مسؤول عنه، و assure للشخص اللي بتطمنه.',
+examples:['The refund will be issued today. (certain)','The refund may take five working days. (possible)','Refunds typically take five working days. (usually)'],
+tip:'العميل بيفتكر كل حاجة قلتها وعد. استخدم "typically" و "in most cases" بدل "always".'},
+reading:{title:'Why the words matter', text:'Two agents describe the same refund. The first says: "The money will be back in your account tomorrow, definitely." The second says: "Refunds are typically processed within five working days, and I will confirm by email once it has been raised." The first creates a promise the system cannot keep; if the money arrives in three days, the customer calls again, angry. The second sets an expectation that the system can meet, and gives the customer something concrete: an email confirmation with a reference number.', qs:[
+{q:'Why is the first answer risky?',opts:['It promises a time the system may not meet','It is too polite','It is too long'],a:0,why:'"will be back tomorrow, definitely" is a promise the agent cannot control.'},
+{q:'What does "typically" signal?',opts:['A usual case, not a guarantee','A guarantee','A refusal'],a:0,why:'It describes the usual outcome while leaving room for exceptions.'},
+{q:'What concrete thing does the second agent give?',opts:['An email confirmation with a reference','A discount','A phone number'],a:0,why:'"I will confirm by email once it has been raised."'}
+]},
+writing:{prompt:'اكتب 4 جمل عن استرجاع فلوس بدقة: استخدم typically و will مرة واحدة بس، وحدد اللي هتعمله.',model:'Refunds are typically processed within five working days. I have raised yours today, and you will receive a confirmation email with the reference number. The money usually appears on your statement within three to five days, depending on your bank. If it has not arrived by Friday, reply to that email and I will investigate.'},
+speaking:['Describe a process using will once and typically twice.','Explain the difference between "may" and "will" with one example each.','Assure a customer without over-promising.']
+},
+{
+title:'Clear speech: stress, linking and pace', titleAr:'كلام واضح: النبرة والربط والسرعة',
+vocab:[
+{en:'stress',ar:'نبرة (تشديد)',ex:'Put the stress on the first syllable.'},
+{en:'linking',ar:'ربط الكلمات',ex:'Linking makes you sound natural.'},
+{en:'pace',ar:'سرعة الكلام',ex:'Slow your pace when giving numbers.'},
+{en:'intonation',ar:'نغمة الصوت',ex:'Rising intonation for questions.'},
+{en:'clarity',ar:'وضوح',ex:'Clarity matters more than speed.'},
+{en:'accent',ar:'لكنة',ex:'An accent is fine if the words are clear.'},
+{en:'pause',ar:'وقفة',ex:'Pause before the important number.'},
+{en:'chunk',ar:'مجموعة كلمات',ex:'Speak in chunks, not word by word.'},
+{en:'emphasis',ar:'تأكيد',ex:'Use emphasis on the key word.'},
+{en:'spelling alphabet',ar:'أبجدية التهجئة',ex:'The spelling alphabet prevents mistakes.'}
+],
+grammar:{title:'Chunking and emphasis in spoken English', ar:'السر في الوضوح مش في السرعة. قسّم الجملة مجموعات: "I will send you | a confirmation email | within one hour". وحط النبرة على الكلمة المهمة: "I will send YOU a confirmation email". وقف وقفة صغيرة قبل الأرقام والاسماء.',
+examples:['I will send you | a confirmation email | within one hour.','Your reference number is | four-four-seven-two.','I understand | and I will fix it today.'],
+tip:'مع الأرقام والحروف: بطّئ، وكرر، واسأل: "Was that clear?" — ده أسرع من إنك تعيد المكالمة كلها.'},
+reading:{title:'The same words, two deliveries', text:'Agent A speaks fast: "yeahsobasicallythesystemswrongandwellfixit". The customer asks for a manager. Agent B speaks in chunks, with small pauses: "The system has a fault. I will fix it today. If it happens again, call me on this number." The customer thanks her. The words are almost the same; the delivery decides the outcome. Clarity is a service, not a style choice: a customer who understands the first time does not call back.', qs:[
+{q:'What separates the two agents?',opts:['Delivery: pace, pauses and chunking','Vocabulary','Accent'],a:0,why:'The words are nearly identical; the second agent chunks the message and pauses.'},
+{q:'What does "clarity is a service" mean here?',opts:['Clear speech reduces repeat calls','Speaking slowly is polite','Customers like accents'],a:0,why:'A customer who understands the first time does not call back.'},
+{q:'Which habit does the text recommend for numbers?',opts:['Slow down and check the number was clear','Say them quickly to save time','Write them and hang up'],a:0,why:'The tip and text stress slowing down and confirming.'}
+]},
+writing:{prompt:'اكتب 3 جمل طويلة وحطّ فيها خطوط | مكان الوقفات، وحدد الكلمة اللي عليها النبرة.',model:'I will send you | a confirmation email | within one hour. Your reference number is | four-four-seven-two | and it is on the email. If anything changes | I will call you | before six o\'clock.'},
+speaking:['Say a 3-line update in chunks with pauses.','Spell your name and read a reference number slowly.','Repeat a sentence three times: fast, normal, clear.']
+},
+{
+title:'Advanced structures for clarity', titleAr:'تراكيب متقدمة للوضوح',
+vocab:[
+{en:'provided that',ar:'بشرط إن',ex:'We can refund it, provided that you return the item.'},
+{en:'unless',ar:'إلا لو',ex:'The fee applies unless you cancel in 24 hours.'},
+{en:'in order to',ar:'عشان',ex:'I called in order to confirm the address.'},
+{en:'so that',ar:'عشان (نتيجة)',ex:'I noted it so that the next agent can see it.'},
+{en:'whereas',ar:'بينما (مقارنة)',ex:'The first plan is cheaper, whereas the second is faster.'},
+{en:'despite',ar:'رغم',ex:'Despite the delay, the customer stayed.'},
+{en:'given that',ar:'بما إن',ex:'Given that the parcel has left, we cannot change the address.'},
+{en:'as long as',ar:'طالما',ex:'I can hold the price as long as you order today.'},
+{en:'whether',ar:'سواء / إذا',ex:'I will check whether the fee applies.'},
+{en:'in case',ar:'في حالة إن',ex:'I will send a copy in case the first email fails.'}
+],
+grammar:{title:'Condition and concession linkers', ar:'الروابط المتقدمة بتخلي الكلام دقيق: provided that / as long as (شرط)، unless (شرط سلبي)، despite + اسم (مش جملة)، given that (سبب معروف)، whether (اختيار بين احتمالين)، in case + مضارع (احتياط).',
+examples:['We can refund it, provided that you return the item.','Despite the delay, the customer stayed calm.','Given that the parcel has left, I cannot change the address.'],
+tip:'despite + اسم أو -ing، لكن although + جملة كاملة. متخلطهمش.'},
+reading:{title:'Terms in plain English', text:'"So what exactly are my options?" "You have two. Option one: a repair, provided that the fault is covered by the warranty, which it appears to be. Option two: a replacement, as long as you return the original within seven days. Given that you need it for work this week, I would suggest the repair, because it is faster. Despite the inconvenience, the repair is free of charge. I will also send this in writing in case you want to check the terms later. Whether you choose the repair or the replacement, the warranty continues for another year."', qs:[
+{q:'What condition applies to the repair?',opts:['The fault must be covered by the warranty','The customer must pay a fee','The item must be under seven days old'],a:0,why:'"provided that the fault is covered by the warranty."'},
+{q:'Why does the agent recommend the repair?',opts:['It is faster and the customer needs it for work','It is cheaper for the company','The replacement is unavailable'],a:0,why:'"Given that you need it for work this week, I would suggest the repair, because it is faster."'},
+{q:'What does "whether you choose… or…" signal?',opts:['Both choices lead to the same warranty outcome','Only one choice is possible','The choice is not allowed'],a:0,why:'It covers both options and states the shared result.'}
+]},
+writing:{prompt:'اكتب 5 جمل تشرح خيارين بشرط لكل واحد، وتستخدم despite و given that.',model:'You have two options. Option one is a repair, provided that the fault is covered by the warranty. Option two is a replacement, as long as you return the original within seven days. Given that you need the item this week, the repair is probably the faster choice. Despite the inconvenience, neither option costs you anything.'},
+speaking:['Explain two options with a condition for each.','Use "given that" and "despite" in one answer.','Explain a policy using "unless" and "provided that".']
+},
+{
+title:'Presenting numbers in a meeting', titleAr:'عرض الأرقام في اجتماع',
+vocab:[
+{en:'figure',ar:'رقم',ex:'The figures are up this month.'},
+{en:'increase',ar:'زيادة',ex:'Calls increased by 12 percent.'},
+{en:'decrease',ar:'انخفاض',ex:'Waiting time decreased slightly.'},
+{en:'average',ar:'متوسط',ex:'The average call time is four minutes.'},
+{en:'target',ar:'هدف',ex:'We hit the target in week three.'},
+{en:'trend',ar:'اتجاه',ex:'The trend is positive.'},
+{en:'quarter',ar:'ربع سنة',ex:'This quarter was better than the last.'},
+{en:'compare',ar:'يقارن',ex:'Compared with last month, it improved.'},
+{en:'significant',ar:'ملموس / مهم',ex:'There was a significant drop in complaints.'},
+{en:'takeaway',ar:'الخلاصة',ex:'The main takeaway is simple.'}
+],
+grammar:{title:'Describing trends', ar:'لوصف الأرقام: increased by 12% (بنسبة)، increased to 40 (لحد)، rose slightly / fell sharply. وللمقارنة: compared with last month. وللخلاصة: The main takeaway is… . استخدم by مع نسبة التغيير و to مع الرقم النهائي.',
+examples:['Complaints fell by 18 percent compared with last month.','Average handling time rose to four minutes.','The main takeaway is that coaching worked.'],
+tip:'في الاجتماع: رقم واحد + تفسير واحد + توصية واحدة. الزيادة في الأرقام لوحدها مش رسالة.'},
+reading:{title:'Monthly review', text:'This month our team handled 4,120 calls, an increase of 12 percent compared with October. Average handling time rose slightly, from three minutes fifty to four minutes ten, mainly because agents spent longer verifying accounts. Complaints fell by 18 percent, and the number of escalated calls dropped to 24. The main takeaway is that the new verification script slowed calls but improved accuracy. My recommendation is to keep the script and shorten the opening, which should recover about twenty seconds per call.', qs:[
+{q:'What happened to average handling time?',opts:['It rose slightly','It fell sharply','It stayed the same'],a:0,why:'"rose slightly, from three minutes fifty to four minutes ten."'},
+{q:'What caused the change in handling time?',opts:['Longer account verification','Fewer agents','More calls'],a:0,why:'"mainly because agents spent longer verifying accounts."'},
+{q:'What is the recommendation?',opts:['Keep the script and shorten the opening','Remove the script','Hire more agents'],a:0,why:'"keep the script and shorten the opening, which should recover about twenty seconds per call."'}
+]},
+writing:{prompt:'اكتب 5 جمل تقرير شهري: رقمين، مقارنة، سبب، وتوصية.',model:'This month the team handled 4,120 calls, an increase of 12 percent compared with October. Average handling time rose slightly to four minutes ten. Complaints fell by 18 percent, which suggests the new script is working. The extra time comes from account verification, so the main takeaway is accuracy over speed. My recommendation is to keep the script and shorten the opening.'},
+speaking:['Describe two numbers and what they mean.','Give a one-sentence takeaway from a trend.','Make a recommendation with a reason.']
+},
+{
+title:'Feedback and conflict with colleagues', titleAr:'التغذية الراجعة والخلاف مع الزملاء',
+vocab:[
+{en:'feedback',ar:'تغذية راجعة',ex:'Can I give you some feedback?'},
+{en:'constructive',ar:'بنّاء',ex:'I try to be constructive.'},
+{en:'misunderstanding',ar:'سوء فهم',ex:'It was a misunderstanding, not a mistake.'},
+{en:'raise an issue',ar:'يثير موضوع',ex:'I want to raise an issue about the handover.'},
+{en:'own up',ar:'يعترف بغلطه',ex:'I own up to the delay.'},
+{en:'defensive',ar:'دفاعي (متوتر وبياخد موقف)',ex:'He became defensive when I mentioned it.'},
+{en:'clear the air',ar:'ينضّف الجو',ex:'Let us clear the air before the shift.'},
+{en:'agree to disagree',ar:'نتفق إننا مختلفين',ex:'We can agree to disagree on that.'},
+{en:'escalate',ar:'يصرّح للمسؤول',ex:'I would rather not escalate this.'},
+{en:'appreciate',ar:'يقدّر',ex:'I appreciate you telling me directly.'}
+],
+grammar:{title:'Diplomatic feedback language', ar:'التغذية الراجعة المحترفة: (وصف الموقف) + (الأثر) + (طلب/اقتراح). مثال: "In yesterday\'s handover, two cases were missing (situation), which meant the next shift called the customers twice (impact). Could we use the checklist every time? (request)". متقولش "انت نسيت" — قول "two cases were missing".',
+examples:['When the notes were late, the next shift had to call the customers again.','Could we agree on a checklist for handovers?','I appreciate you raising it directly rather than escalating it.'],
+tip:'في الخلاف: ابدأ بالأرضية المشتركة ("we both want fewer repeat calls") وبعدين اختلف في الطريقة.'},
+reading:{title:'A difficult conversation that worked', text:'"Can I raise something about the handover?" "Of course." "Yesterday two open cases were not in the notes, so the evening shift called both customers again. I know it was a busy day, and I am not blaming anyone. Could we use the checklist at the end of every shift, even when it is busy?" "That is fair. I own up to missing them, and honestly I did not know the checklist existed." "That is a misunderstanding on my side too, then. I will pin it to the desk." "Thanks for telling me directly instead of escalating it."', qs:[
+{q:'How does the speaker describe the problem without blaming?',opts:['Describes the situation and its impact','Names the person responsible','Quotes the policy'],a:0,why:'"two open cases were not in the notes, so the evening shift called both customers again."'},
+{q:'What does the second speaker admit?',opts:['Missing the cases and not knowing about the checklist','Nothing','That the shift was quiet'],a:0,why:'"I own up to missing them, and honestly I did not know the checklist existed."'},
+{q:'What makes the conversation end well?',opts:['A shared solution and appreciation for directness','A manager being involved','A written warning'],a:0,why:'They agree on the checklist and thank each other for handling it directly.'}
+]},
+writing:{prompt:'اكتب 5 جمل تغذية راجعة لزميل: الموقف، الأثر، الاقتراح، والأرضية المشتركة.',model:'Can I raise something about yesterday\'s handover? Two open cases were not in the notes, so the evening shift called both customers again. I know it was a busy day, and I am not blaming anyone. Could we agree to use the checklist at the end of every shift, even when it is busy? We both want fewer repeat calls, so I think this is the quickest fix.'},
+speaking:['Give feedback on a mistake using situation, impact, request.','Disagree with a colleague and keep the relationship.','Own up to a mistake and offer a fix.']
+}
+]});
+
+var TEST = {items:[
+{q:'She ___ a student at Suez University.', opts:['is','are','am'], a:0},
+{q:'Choose the correct sentence:', opts:['I have 21 years.','I am 21 years old.','I am 21 years.'], a:1},
+{q:'___ you like coffee?', opts:['Are','Do','Does'], a:1},
+{q:'Yesterday I ___ to the market with my brother.', opts:['go','went','gone'], a:1},
+{q:'Which word means "رخيص"?', opts:['expensive','cheap','tired'], a:1},
+{q:'I ___ here since 2023.', opts:['live','am living','have lived'], a:2},
+{q:'Read this and answer: "Ahmed works in a call center. His shift starts at two in the afternoon and finishes at ten at night." What time does his shift finish?', opts:['At two in the afternoon','At ten at night','At six in the evening'], a:1},
+{q:'The most polite way to ask a caller\'s name is:', opts:['Who are you?','May I ask who I am speaking to?','Your name now, please.'], a:1},
+{q:'Could you tell me what your account number ___?', opts:['is','are','does'], a:0},
+{q:'I am afraid we cannot refund it, ___ I can offer a replacement.', opts:['but','because','so'], a:0},
+{q:'"I have logged the issue" means:', opts:['The issue has been recorded in the system','The issue is closed','The issue is not important'], a:0},
+{q:'If the courier ___ today, the parcel will arrive tomorrow.', opts:['collects','will collect','collected'], a:0},
+{q:'Which sentence is the most professional refusal?', opts:['No, that is impossible.','I am afraid I am not able to do that today, but I can offer an alternative.','You are wrong, it is the policy.'], a:1},
+{q:'Read this and answer: "Refunds are typically processed within five working days." What does "typically" mean here?', opts:['Always, without exception','In most cases','Never'], a:1},
+{q:'"Not only ___ we refunded the fee, but we also added a credit."', opts:['did','have','had'], a:0},
+{q:'Choose the most precise sentence:', opts:['The refund will be in your account tomorrow, definitely.','Refunds are typically processed within five working days, and I will confirm by email.','Maybe money comes some day.'], a:1},
+{q:'"We can proceed, ___ that you return the item within seven days."', opts:['provided','despite','whereas'], a:0},
+{q:'In a meeting, "average handling time rose to four minutes" means:', opts:['It increased by four minutes','The final average figure is four minutes','It decreased to four minutes'], a:1}
+]};
+
+</script>
+<script>
+/* ===== state ===== */
+var KEY = 'english_osama_v1';
+var S = null;
+
+function todayKey(d) {
+  d = d || new Date();
+  var m = ('0' + (d.getMonth() + 1)).slice(-2), day = ('0' + d.getDate()).slice(-2);
+  return d.getFullYear() + '-' + m + '-' + day;
+}
+function defaultState() {
+  return { v: 1, level: null, test: null, done: {}, words: {}, streak: { n: 0, last: null }, created: todayKey() };
+}
+function load() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (!raw) return defaultState();
+    var o = JSON.parse(raw);
+    var d = defaultState();
+    for (var k in d) if (!(k in o)) o[k] = d[k];
+    return o;
+  } catch (e) { return defaultState(); }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
+}
+function $(sel, root) { return (root || document).querySelector(sel); }
+function el(html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function toast(msg) {
+  var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 2200);
+}
+
+/* ===== levels / units ===== */
+function levelIndex(id) { for (var i = 0; i < LEVELS.length; i++) if (LEVELS[i].id === id) return i; return -1; }
+function getLevel(id) { var i = levelIndex(id); return i < 0 ? null : LEVELS[i]; }
+function unitKey(lvId, uIdx) { return lvId + '-u' + (uIdx + 1); }
+function allUnits() {
+  var out = [];
+  LEVELS.forEach(function (lv) { lv.units.forEach(function (u, i) { out.push({ lv: lv, unit: u, idx: i, key: unitKey(lv.id, i) }); }); });
+  return out;
+}
+function isDone(key) { return !!S.done[key]; }
+function levelDone(lv) { var n = 0; lv.units.forEach(function (u, i) { if (isDone(unitKey(lv.id, i))) n++; }); return n; }
+function nextUnit() {
+  var start = S.level ? levelIndex(S.level) : 0;
+  if (start < 0) start = 0;
+  for (var i = start; i < LEVELS.length; i++) {
+    var lv = LEVELS[i];
+    for (var j = 0; j < lv.units.length; j++) if (!isDone(unitKey(lv.id, j))) return { lv: lv, unit: lv.units[j], idx: j, key: unitKey(lv.id, j) };
+  }
+  for (var k = 0; k < start; k++) {
+    var l2 = LEVELS[k];
+    for (var m = 0; m < l2.units.length; m++) if (!isDone(unitKey(l2.id, m))) return { lv: l2, unit: l2.units[m], idx: m, key: unitKey(l2.id, m) };
+  }
+  return null;
+}
+function totalDone() { var n = 0; for (var k in S.done) if (S.done[k]) n++; return n; }
+
+/* ===== spaced repetition ===== */
+var BOX_DAYS = [1, 2, 4, 8, 16, 32];
+function wordKey(lvId, uIdx, i) { return lvId + '-u' + (uIdx + 1) + '-w' + i; }
+function addDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return todayKey(d); }
+function scheduleUnit(lv, uIdx) {
+  var u = lv.units[uIdx];
+  u.vocab.forEach(function (w, i) {
+    var k = wordKey(lv.id, uIdx, i);
+    S.words[k] = { due: addDays(1), box: 0 };
+  });
+}
+function dueWords(limit) {
+  var t = todayKey(), out = [];
+  for (var k in S.words) {
+    if (S.words[k].due <= t) {
+      var p = k.split('-'); var lv = getLevel(p[0]); var ui = parseInt(p[1].slice(1), 10) - 1; var wi = parseInt(p[2].slice(1), 10);
+      if (lv && lv.units[ui] && lv.units[ui].vocab[wi]) out.push({ key: k, word: lv.units[ui].vocab[wi], rec: S.words[k] });
+    }
+  }
+  out.sort(function (a, b) { return a.rec.due < b.rec.due ? -1 : 1; });
+  return limit ? out.slice(0, limit) : out;
+}
+function gradeWord(k, good) {
+  var r = S.words[k]; if (!r) return;
+  r.box = good ? Math.min(r.box + 1, BOX_DAYS.length - 1) : 0;
+  r.due = addDays(BOX_DAYS[r.box]);
+  save();
+}
+
+/* ===== streak ===== */
+function touchStreak() {
+  var t = todayKey();
+  if (S.streak.last === t) return;
+  var y = new Date(); y.setDate(y.getDate() - 1);
+  S.streak.n = (S.streak.last === todayKey(y)) ? (S.streak.n + 1) : 1;
+  S.streak.last = t;
+  save();
+}
+
+/* ===== speech ===== */
+var SPEECH_OK = (typeof window.speechSynthesis !== 'undefined') && (typeof window.SpeechSynthesisUtterance !== 'undefined');
+var voice = null;
+function pickVoice() {
+  if (!SPEECH_OK) return;
+  try {
+    var vs = window.speechSynthesis.getVoices() || [];
+    for (var i = 0; i < vs.length; i++) { if (/^en[-_]US/i.test(vs[i].lang)) { voice = vs[i]; return; } }
+    for (var j = 0; j < vs.length; j++) { if (/^en/i.test(vs[j].lang)) { voice = vs[j]; return; } }
+  } catch (e) { }
+}
+if (SPEECH_OK) { pickVoice(); try { window.speechSynthesis.onvoiceschanged = pickVoice; } catch (e) { } }
+function speak(text, rate) {
+  if (!SPEECH_OK) { toast('القراءة الصوتية مش متاحة على المتصفح ده'); return; }
+  try {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(String(text));
+    u.lang = 'en-US'; u.rate = rate || 0.92; if (voice) u.voice = voice;
+    window.speechSynthesis.speak(u);
+  } catch (e) { toast('مش قادر أشغّل الصوت'); }
+}
+function speakBtn(text, label) {
+  return '<button class="speak" data-speak="' + esc(text) + '">🔊 ' + (label || 'اسمع') + '</button>';
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-speak]');
+  if (b) { speak(b.getAttribute('data-speak')); }
+});
+
+/* ===== router ===== */
+var VIEW = 'today';
+function go(view, arg) {
+  VIEW = view;
+  var nav = $('#nav');
+  var tabs = { today: 1, levels: 1, review: 1, progress: 1 };
+  nav.classList.toggle('hidden', !tabs[view]);
+  Array.prototype.forEach.call(nav.querySelectorAll('button'), function (b) {
+    b.classList.toggle('on', b.getAttribute('data-go') === view);
+  });
+  render(view, arg);
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-go]');
+  if (b) { e.preventDefault(); go(b.getAttribute('data-go')); }
+});
+
+function render(view, arg) {
+  var app = $('#app');
+  $('#hdrChip').textContent = '🔥 ' + (S.streak.n || 0);
+  if (view === 'today') app.innerHTML = viewToday();
+  else if (view === 'levels') app.innerHTML = viewLevels();
+  else if (view === 'level') app.innerHTML = viewLevel(getLevel(arg));
+  else if (view === 'review') app.innerHTML = viewReview();
+  else if (view === 'progress') app.innerHTML = viewProgress();
+  else if (view === 'test') app.innerHTML = viewTest(arg);
+  else if (view === 'testResult') app.innerHTML = viewTestResult();
+  else if (view === 'session') app.innerHTML = sessionHTML(arg);
+  wire(app, view, arg);
+}
+
+/* ===== view: today ===== */
+function viewToday() {
+  var due = dueWords();
+  var nu = nextUnit();
+  var html = '';
+  if (!S.test) {
+    html += '<div class="card"><h2>أهلاً يا أسامة 👋</h2>' +
+      '<p>قبل ما نبدأ، امتحان صغير (18 سؤال) عشان نعرف نبدأ من أنهي مستوى. مش امتحان رسمي، جاوب على اللي تعرفه.</p>' +
+      '<button class="btn" data-go="test">ابدأ اختبار تحديد المستوى</button></div>';
+    return html;
+  }
+  html += '<div class="card">' +
+    '<div class="step-head"><h2 style="margin:0">درس النهاردة</h2><span class="pill">' + (S.streak.n || 0) + ' يوم</span></div>';
+  if (nu) {
+    html += '<p class="muted">المستوى ' + nu.lv.id + ' · الدرس ' + (nu.idx + 1) + ' من ' + nu.lv.units.length + ' · حوالي 30 دقيقة</p>' +
+      '<h3 class="en" style="direction:ltr;text-align:left">' + esc(nu.unit.title) + '</h3>' +
+      '<p class="muted">' + esc(nu.unit.titleAr) + '</p>' +
+      '<button class="btn" data-start="' + nu.key + '">ابدأ الدرس</button>';
+  } else {
+    html += '<p>خلصت كل الدروس الموجودة 🎉 خد مراجعة كلمات النهاردة، والدروس الجديدة بتنزل بالتدريج.</p>' +
+      '<button class="btn" data-go="review">افتح المراجعة</button>';
+  }
+  html += '</div>';
+  html += '<div class="card"><h3>كلمات مستحقة للمراجعة: ' + due.length + '</h3>' +
+    '<p class="muted">' + (due.length ? 'دقيقتين مراجعة سريعة قبل أو بعد الدرس.' : 'مفيش كلمات مستحقة دلوقتي. أيوة كده.') + '</p>' +
+    (due.length ? '<button class="btn ghost" data-go="review">راجع ' + due.length + ' كلمة</button>' : '') + '</div>';
+  var done = totalDone(), tot = allUnits().length;
+  html += '<div class="card"><h3>الخطة</h3><div class="progress"><i style="width:' + Math.round(done / tot * 100) + '%"></i></div>' +
+    '<p class="muted">' + done + ' من ' + tot + ' درس خلصتهم · المستوى الحالي ' + (S.level || '—') + '</p></div>';
+  return html;
+}
+
+/* ===== view: levels ===== */
+function viewLevels() {
+  var html = '<div class="card"><h2>المستويات</h2><p class="muted">كل مستوى 6 دروس، كل درس جلسة نص ساعة: كلمات + قاعدة + قراءة + كتابة + كلام.</p></div><div class="card">';
+  LEVELS.forEach(function (lv, i) {
+    var d = levelDone(lv), n = lv.units.length;
+    var cur = (S.level === lv.id);
+    html += '<div class="lvl-row" data-level="' + lv.id + '">' +
+      '<div class="lvl-badge' + (cur ? '' : '') + '">' + lv.id + '</div>' +
+      '<div style="flex:1;min-width:0">' +
+      '<div style="font-weight:800">' + esc(lv.ar) + (cur ? ' <span class="pill">مستواك</span>' : '') + '</div>' +
+      '<div class="muted">' + esc(lv.desc) + '</div>' +
+      '<div class="progress" style="margin:6px 0 0"><i style="width:' + Math.round(d / n * 100) + '%"></i></div>' +
+      '</div>' +
+      '<div class="muted" style="font-size:13px;white-space:nowrap">' + d + '/' + n + '</div>' +
+      '</div>';
+  });
+  return html + '</div>';
+}
+
+function viewLevel(lv) {
+  if (!lv) return '<div class="card">المستوى مش موجود</div>';
+  var html = '<button class="back" data-go="levels">→ كل المستويات</button>' +
+    '<div class="card"><h2>' + lv.id + ' · ' + esc(lv.ar) + '</h2><p class="muted">' + esc(lv.desc) + '</p></div><div class="card">';
+  lv.units.forEach(function (u, i) {
+    var k = unitKey(lv.id, i);
+    html += '<div class="unit-item' + (isDone(k) ? ' done' : '') + '" data-start="' + k + '">' +
+      '<div class="unit-num">' + (isDone(k) ? '✓' : (i + 1)) + '</div>' +
+      '<div style="flex:1;min-width:0"><div style="font-weight:700">' + esc(u.titleAr) + '</div>' +
+      '<div class="muted en" style="font-size:13px;direction:ltr;text-align:left">' + esc(u.title) + '</div></div>' +
+      '<div class="muted" style="font-size:20px">›</div></div>';
+  });
+  return html + '</div>';
+}
+
+/* ===== session ===== */
+var SESS = null;
+var STEP_NAMES = ['كلمات', 'قاعدة', 'قراءة', 'كتابة', 'كلام', 'خلصنا'];
+
+function startSession(key) {
+  var p = key.split('-');
+  var lv = getLevel(p[0]);
+  if (!lv) return;
+  var idx = parseInt(p[1].slice(1), 10) - 1;
+  if (!lv.units[idx]) return;
+  SESS = { key: key, lv: lv, idx: idx, unit: lv.units[idx], step: 0, hidden: {} };
+  go('session');
+}
+
+function sessionHTML() {
+  if (!SESS) return '<div class="card">مفيش درس مفتوح</div>';
+  var u = SESS.unit, s = SESS.step;
+  var pct = Math.round(s / 5 * 100);
+  var head = '<div class="step-head"><button class="back" data-exit="1">→ خروج</button>' +
+    '<span class="step-no">خطوة ' + Math.min(s + 1, 6) + ' من 6 · ' + STEP_NAMES[s] + '</span></div>' +
+    '<div class="progress"><i style="width:' + pct + '%"></i></div>';
+  var body = '';
+  if (s === 0) {
+    body = '<h2>كلمات الدرس</h2><p class="muted">' + u.vocab.length + ' كلمة. اسمع الكلمة والجملة، وقولها بصوتك مرة.</p>';
+    u.vocab.forEach(function (w, i) {
+      body += '<div class="vocab-card"><div class="vocab-en">' + esc(w.en) + '</div>' +
+        '<div class="vocab-ar">' + esc(w.ar) + '</div>' +
+        '<div class="vocab-ex">' + esc(w.ex) + '</div>' +
+        speakBtn(w.en, 'الكلمة') + ' ' + speakBtn(w.ex, 'الجملة') + '</div>';
+    });
+    body += '<button class="btn" data-next="1">تمام، الخطوة اللي بعدها</button>';
+  } else if (s === 1) {
+    var g = u.grammar;
+    body = '<h2>القاعدة</h2><h3>' + esc(g.title) + '</h3>' +
+      '<p>' + esc(g.ar) + '</p>' +
+      g.examples.map(function (x) { return '<div class="speak-line">' + esc(x) + '<br>' + speakBtn(x) + '</div>'; }).join('') +
+      (g.tip ? '<p class="muted">💡 ' + esc(g.tip) + '</p>' : '') +
+      '<button class="btn" data-next="1">فهمت، كمل</button>';
+  } else if (s === 2) {
+    var r = u.reading;
+    body = '<h2>قراءة</h2><h3 class="en" style="direction:ltr;text-align:left">' + esc(r.title) + '</h3>' +
+      '<div class="speak-line" style="font-size:16px">' + esc(r.text) + '</div>' +
+      speakBtn(r.text, 'اسمع النص') +
+      '<p class="muted" style="margin-top:12px">اقرأ مرة بصوتك، وبعدين جاوب على الأسئلة.</p>';
+    r.qs.forEach(function (q, qi) {
+      body += '<div class="qa" data-q="' + qi + '"><div class="q">' + (qi + 1) + '. ' + esc(q.q) + '</div>';
+      q.opts.forEach(function (o, oi) {
+        body += '<button class="opt" data-ans="' + qi + ':' + oi + '"><span class="en">' + esc(o) + '</span></button>';
+      });
+      body += '<div class="muted hidden" data-exp="' + qi + '">' + esc(q.why || '') + '</div></div>';
+    });
+    body += '<button class="btn" data-next="1">كمل للكتابة</button>';
+  } else if (s === 3) {
+    var w = u.writing;
+    body = '<h2>كتابة</h2><p>' + esc(w.prompt) + '</p>' +
+      '<textarea id="writeBox" placeholder="اكتب هنا بالإنجليزي... 3-4 جمل كفاية"></textarea>' +
+      '<div class="row" style="margin-top:10px"><button class="btn ghost small" data-reveal="1">ورّيني الإجابة النموذجية</button></div>' +
+      '<div class="hidden model-answer" id="modelBox"><b>Model answer</b><br>' + esc(w.model) + '</div>' +
+      '<p class="muted" style="margin-top:10px">قارن اللي كتبته بالنموذج، وبص على الفرق في الترتيب والكلمات.</p>' +
+      '<button class="btn" data-next="1">كمل للكلام</button>';
+  } else if (s === 4) {
+    body = '<h2>كلام + Shadowing</h2><p class="muted">لكل جملة: اسمعها عادي، اسمعها بطيء، وردد معاها في نفس الوقت (shadowing). بعدين سجّل نفسك واسمعه.</p>';
+    u.speaking.forEach(function (sp, i) {
+      body += '<div class="speak-line"><b>' + (i + 1) + '.</b> ' + esc(sp) +
+        '<div class="row" style="margin-top:8px">' +
+        '<button class="speak" data-speak="' + esc(sp) + '">▶ عادي</button>' +
+        '<button class="speak" data-speak-slow="' + esc(sp) + '">🐢 بطيء</button>' +
+        '<button class="speak" data-rec="' + i + '">🎙️ سجّل</button>' +
+        '</div><div class="muted" data-recnote="' + i + '" style="font-size:13px;margin-top:6px"></div>' +
+        '<div data-playback="' + i + '"></div></div>';
+    });
+    body += '<p class="checkline">🎙️ سجلت نفسك؟ سمعت التسجيل؟ لو أيوة، خلص الدرس. (التسجيل على جهازك بس، مش بيترفع لأي مكان.)</p>' +
+      '<button class="btn" data-finish="1">خلصت الدرس ✓</button>';
+  } else {
+    body = '<h2>خلصت الدرس 🎉</h2>' +
+      '<p>' + esc(u.titleAr) + ' — المستوى ' + SESS.lv.id + '</p>' +
+      '<p class="muted">اتحفظت ' + u.vocab.length + ' كلمة في المراجعة، وأول مراجعة ليهم بكرة.</p>' +
+      '<button class="btn" data-go="today">ارجع للنهاردة</button>' +
+      '<button class="btn plain" data-go="levels">شوف المستويات</button>';
+  }
+  return '<div class="card">' + head + body + '</div>';
+}
+
+function finishSession() {
+  var lv = SESS.lv, idx = SESS.idx;
+  if (!isDone(SESS.key)) { S.done[SESS.key] = { at: todayKey(), ts: Date.now() }; scheduleUnit(lv, idx); }
+  if (!S.level) S.level = lv.id;
+  touchStreak();
+  save();
+  SESS.step = 5;
+  render('session');
+}
+
+/* ===== review ===== */
+var REV = null;
+function viewReview() {
+  var due = dueWords(30);
+  if (!due.length) {
+    return '<div class="card"><h2>المراجعة</h2><p>مفيش كلمات مستحقة دلوقتي.</p>' +
+      '<p class="muted">الكلمات بترجع لك بعد يوم، يومين، 4 أيام... كل ما تعرفها بتبعد أكتر.</p></div>';
+  }
+  if (!REV || REV.idx >= due.length) REV = { idx: 0, shown: false };
+  var it = due[REV.idx];
+  var w = it.word;
+  var html = '<div class="card"><div class="step-head"><h2 style="margin:0">مراجعة</h2><span class="step-no">' + (REV.idx + 1) + ' من ' + due.length + '</span></div>' +
+    '<div class="vocab-card" style="text-align:center;padding:22px">' +
+    '<div class="vocab-en" style="text-align:center;font-size:26px">' + esc(w.en) + '</div>' + speakBtn(w.en) +
+    (REV.shown ? '<div class="vocab-ar" style="text-align:center;margin-top:10px">' + esc(w.ar) + '</div>' +
+      '<div class="vocab-ex" style="text-align:center">' + esc(w.ex) + '</div>' : '') +
+    '</div>';
+  if (!REV.shown) html += '<button class="btn" data-revshow="1">ورّيني المعنى</button>';
+  else html += '<div class="grid2"><button class="btn ghost" data-revgrade="1">أعرفها ✓</button>' +
+    '<button class="btn plain" data-revgrade="0">مش متأكد</button></div>';
+  html += '</div>';
+  return html;
+}
+
+/* ===== progress ===== */
+function viewProgress() {
+  var done = totalDone(), tot = allUnits().length;
+  var wc = Object.keys(S.words).length;
+  var due = dueWords().length;
+  var html = '<div class="card"><h2>تقدمي</h2><div class="grid3">' +
+    '<div class="stat"><b>' + (S.streak.n || 0) + '</b><span>أيام متواصلة</span></div>' +
+    '<div class="stat"><b>' + done + '</b><span>درس مخلص</span></div>' +
+    '<div class="stat"><b>' + wc + '</b><span>كلمة محفوظة</span></div></div>' +
+    '<div class="progress" style="margin-top:12px"><i style="width:' + Math.round(done / tot * 100) + '%"></i></div>' +
+    '<p class="muted">' + done + ' من ' + tot + ' درس · ' + due + ' كلمة مستحقة للمراجعة</p></div>';
+  html += '<div class="card"><h3>مستواي</h3><p>المستوى الحالي: <b>' + (S.level || 'لسه مش محدد') + '</b></p>' +
+    (S.test ? '<p class="muted">نتيجة اختبار التحديد: ' + S.test.correct + ' من ' + S.test.total + ' صح · ' + (S.test.date || '') + '</p>' : '') +
+    '<button class="btn plain" data-go="test">عيد اختبار تحديد المستوى</button></div>';
+  html += '<div class="card"><h3>آخر الدروس</h3>';
+  var keys = Object.keys(S.done).sort(function (a, b) { return (S.done[b].ts || 0) - (S.done[a].ts || 0); }).slice(0, 8);
+  if (!keys.length) html += '<p class="muted">لسه مخلصتش دروس.</p>';
+  keys.forEach(function (k) {
+    var p = k.split('-'), lv = getLevel(p[0]), ui = parseInt(p[1].slice(1), 10) - 1;
+    var u = lv && lv.units[ui];
+    html += '<div class="word-item"><div><div style="font-weight:700">' + esc(u ? u.titleAr : k) + '</div>' +
+      '<div class="muted" style="font-size:13px">' + k.split('-')[0] + ' · ' + (S.done[k].at || '') + '</div></div><div>' + (isDone(k) ? '✅' : '') + '</div></div>';
+  });
+  return html + '</div>';
+}
+
+/* ===== placement test ===== */
+var TST = null;
+function startTest() {
+  TST = { idx: 0, answers: {} };
+  go('test');
+}
+function viewTest() {
+  if (!TST) TST = { idx: 0, answers: {} };
+  var items = TEST.items, i = TST.idx, it = items[i];
+  var pct = Math.round(i / items.length * 100);
+  var html = '<div class="card"><div class="step-head"><button class="back" data-exit="1">→ خروج</button>' +
+    '<span class="step-no">سؤال ' + (i + 1) + ' من ' + items.length + '</span></div>' +
+    '<div class="progress"><i style="width:' + pct + '%"></i></div>';
+  if (it.passage && !TST['p' + i]) {
+    TST['p' + i] = 1;
+    html += '<div class="speak-line" style="margin-bottom:12px">' + esc(it.passage) + '</div>' + speakBtn(it.passage, 'اسمع');
+  }
+  html += '<div class="q" style="margin-top:8px">' + esc(it.q) + '</div>';
+  it.opts.forEach(function (o, oi) {
+    html += '<button class="opt" data-tans="' + oi + '"><span class="en">' + esc(o) + '</span></button>';
+  });
+  return html + '</div>';
+}
+function testAnswer(oi) {
+  var it = TEST.items[TST.idx];
+  TST.answers[TST.idx] = oi;
+  var btns = document.querySelectorAll('[data-tans]');
+  Array.prototype.forEach.call(btns, function (b, k) {
+    b.classList.remove('pick');
+    if (k === oi) b.classList.add(oi === it.a ? 'right' : 'wrong');
+    if (k === it.a && oi !== it.a) b.classList.add('right');
+    b.disabled = true;
+  });
+  setTimeout(function () {
+    TST.idx++;
+    if (TST.idx >= TEST.items.length) finishTest();
+    else render('test');
+  }, oi === it.a ? 500 : 1100);
+}
+function finishTest() {
+  var correct = 0;
+  TEST.items.forEach(function (it, i) { if (TST.answers[i] === it.a) correct++; });
+  var n = TEST.items.length;
+  var level;
+  if (correct <= 4) level = 'A1';
+  else if (correct <= 7) level = 'A2';
+  else if (correct <= 10) level = 'B1';
+  else if (correct <= 13) level = 'B2';
+  else if (correct <= 16) level = 'C1';
+  else level = 'C2';
+  S.test = { correct: correct, total: n, level: level, date: todayKey() };
+  S.level = level;
+  save();
+  TST = null;
+  go('testResult');
+}
+function viewTestResult() {
+  var t = S.test || { correct: 0, total: 0, level: 'A1' };
+  var lv = getLevel(t.level);
+  return '<div class="card" style="text-align:center">' +
+    '<div class="muted">نتيجتك</div>' +
+    '<div style="font-size:44px;font-weight:800;color:var(--accent);margin:6px 0">' + t.level + '</div>' +
+    '<p>' + esc(lv ? lv.ar : '') + '</p>' +
+    '<p class="muted">' + t.correct + ' صح من ' + t.total + '</p>' +
+    '<p class="muted">دي نقطة بداية، مش حكم. ابدأ من مستواك ولو حسّيت إنه سهل اطلب أعلى.</p>' +
+    '<button class="btn" data-go="today">يلا نبدأ</button>' +
+    '<button class="btn plain" data-go="levels">شوف المستويات</button>' +
+    '</div>';
+}
+
+/* ===== wiring ===== */
+function wire(app, view, arg) {
+  app.onclick = function (e) {
+    var t = e.target.closest('button, .unit-item, .lvl-row');
+    if (!t) return;
+    if (t.hasAttribute('data-start')) { startSession(t.getAttribute('data-start')); return; }
+    if (t.hasAttribute('data-level')) { go('level', t.getAttribute('data-level')); return; }
+    if (t.hasAttribute('data-exit')) { if (view === 'test') TST = null; if (view === 'session') SESS = null; go('today'); return; }
+    if (t.hasAttribute('data-next')) { if (SESS) { SESS.step++; render('session'); window.scrollTo(0, 0); } return; }
+    if (t.hasAttribute('data-finish')) { finishSession(); return; }
+    if (t.hasAttribute('data-reveal')) {
+      var m = document.getElementById('modelBox'); if (m) m.classList.remove('hidden');
+      var ta = document.getElementById('writeBox');
+      if (ta && ta.value.trim()) toast('تمام، قارن كتابتك بالنموذج');
+      return;
+    }
+    if (t.hasAttribute('data-ans')) {
+      var parts = t.getAttribute('data-ans').split(':');
+      var qi = +parts[0], oi = +parts[1];
+      var q = SESS.unit.reading.qs[qi];
+      var box = t.parentNode;
+      Array.prototype.forEach.call(box.querySelectorAll('.opt'), function (b, k) {
+        b.disabled = true;
+        if (k === q.a) b.classList.add('right');
+        else if (k === oi) b.classList.add('wrong');
+      });
+      var exp = box.querySelector('[data-exp]'); if (exp) exp.classList.remove('hidden');
+      return;
+    }
+    if (t.hasAttribute('data-revshow')) { REV.shown = true; render('review'); return; }
+    if (t.hasAttribute('data-revgrade')) {
+      var due = dueWords(30); var it = due[REV.idx];
+      if (it) gradeWord(it.key, t.getAttribute('data-revgrade') === '1');
+      REV.idx++; REV.shown = false;
+      render('review');
+      return;
+    }
+    if (t.hasAttribute('data-tans')) { testAnswer(+t.getAttribute('data-tans')); return; }
+  };
+  if (view === 'review' && !REV) REV = { idx: 0, shown: false };
+}
+
+/* ===== boot ===== */
+S = load();
+if (S.test && !S.level) S.level = S.test.level;
+go('today');
+window.addEventListener('beforeunload', function () { if (SESS && SESS.step > 0) save(); });
+
+/* ===== shadowing recorder (local only, never uploaded) ===== */
+var REC = { mr: null, chunks: [], idx: null, stream: null, url: null };
+var REC_OK = !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+
+function recNote(i, msg) {
+  var n = document.querySelector('[data-recnote="' + i + '"]');
+  if (n) n.textContent = msg;
+}
+function stopTracks() {
+  if (REC.stream) { REC.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) { } }); REC.stream = null; }
+}
+function stopRec() {
+  if (REC.mr && REC.mr.state !== 'inactive') { try { REC.mr.stop(); } catch (e) { } }
+  REC.idx = null;
+  var b = document.querySelector('[data-rec][data-on="1"]');
+  if (b) { b.removeAttribute('data-on'); b.textContent = '🎙️ سجّل'; }
+}
+function startRec(i) {
+  if (!REC_OK) { recNote(i, 'التسجيل مش متاح على المتصفح ده — استخدم مسجل الصوت في موبايلك.'); return; }
+  stopRec();
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+    REC.stream = stream;
+    REC.chunks = [];
+    var mr;
+    try { mr = new MediaRecorder(stream); } catch (e) { recNote(i, 'التسجيل مش متاح هنا.'); stopTracks(); return; }
+    REC.mr = mr; REC.idx = i;
+    mr.ondataavailable = function (ev) { if (ev.data && ev.data.size) REC.chunks.push(ev.data); };
+    mr.onstop = function () {
+      stopTracks();
+      var blob = new Blob(REC.chunks, { type: REC.chunks[0] ? REC.chunks[0].type : 'audio/webm' });
+      if (REC.url) { try { URL.revokeObjectURL(REC.url); } catch (e) { } }
+      REC.url = URL.createObjectURL(blob);
+      var box = document.querySelector('[data-playback="' + i + '"]');
+      if (box) {
+        box.innerHTML = '<div class="muted" style="font-size:13px;margin-top:6px">اسمعه وقارنه بالجملة الأصلية:</div>' +
+          '<audio controls src="' + REC.url + '" style="width:100%;margin-top:6px"></audio>';
+      }
+      recNote(i, 'اتسجل ✓ اسمعه وقارن: النطق، السرعة، والوقفات.');
+    };
+    mr.start();
+    var b = document.querySelector('[data-rec="' + i + '"]');
+    if (b) { b.setAttribute('data-on', '1'); b.textContent = '⏹ وقّف'; }
+    recNote(i, 'بسجل دلوقتي… قول الجملة.');
+  }).catch(function () {
+    recNote(i, 'الميكروفون مرفوض. اسمح للمتصفح بالميكروفون أو استخدم مسجل الصوت في موبايلك.');
+  });
+}
+
+document.addEventListener('click', function (e) {
+  var slow = e.target.closest('[data-speak-slow]');
+  if (slow) { speak(slow.getAttribute('data-speak-slow'), 0.6); return; }
+  var rb = e.target.closest('[data-rec]');
+  if (rb) {
+    var i = +rb.getAttribute('data-rec');
+    if (rb.getAttribute('data-on') === '1') stopRec();
+    else startRec(i);
+  }
+});
+
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () { });
+  });
+}
+</script>
+</body>
+</html>
