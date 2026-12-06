@@ -114,7 +114,8 @@ textarea{
 }
 .qa{border-top:1px dashed var(--line); padding-top:10px; margin-top:10px}
 .qa:first-child{border-top:0; padding-top:0; margin-top:0}
-.q{font-weight:700; margin-bottom:8px}
+.q{font-weight:700; margin-bottom:8px; direction:ltr; text-align:left}
+[data-exp]{direction:ltr; text-align:left; font-size:13px}
 .tag{font-size:12px; color:var(--muted)}
 .step-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
 .step-head .step-no{font-size:13px; color:var(--muted); font-weight:700}
@@ -122,6 +123,7 @@ textarea{
 .model-answer{background:#f7faf8; border:1px solid #cfe6dd; border-radius:12px; padding:12px; margin-top:10px; direction:ltr; text-align:left}
 .speak-line{background:#fbfcfb; border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:8px; direction:ltr; text-align:left}
 .checkline{font-size:14px; color:var(--muted); margin-top:10px}
+.opt .en{unicode-bidi:isolate}
 .stat{text-align:center; padding:10px}
 .stat b{display:block; font-size:26px; color:var(--accent)}
 .stat span{font-size:13px; color:var(--muted)}
@@ -1612,6 +1614,7 @@ function stopRec() {
 function startRec(i) {
   if (!REC_OK) { recNote(i, 'التسجيل مش متاح على المتصفح ده — استخدم مسجل الصوت في موبايلك.'); return; }
   stopRec();
+  recNote(i, 'بطلب إذن الميكروفون… لو ظهر سؤال، اضغط السماح.');
   navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
     REC.stream = stream;
     REC.chunks = [];
@@ -1660,4 +1663,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 </script>
 </body>
-</html>
+   </html>
