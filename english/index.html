@@ -136,6 +136,10 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .toggle.on{background:var(--accent);border-color:var(--accent);color:#fff}
 
 .muted.small{unicode-bidi:plaintext}
+
+nav button .ic svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#streakChip{display:inline-flex;align-items:center;gap:4px}
+#streakChip svg{width:13px;height:13px;display:block;fill:currentColor}
 </style>
 </head>
 <body>
@@ -153,11 +157,11 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 </header>
 <main id="main"></main>
 <nav>
-  <button data-tab="lesson"><span class="ic">📘</span><span data-lbl="tab_lesson">الدرس</span></button>
-  <button data-tab="ex"><span class="ic">✏️</span><span data-lbl="tab_ex">تمارين</span></button>
-  <button data-tab="write"><span class="ic">📝</span><span data-lbl="tab_write">كتابة</span></button>
-  <button data-tab="chat"><span class="ic">🎙️</span><span data-lbl="tab_chat">كلام</span></button>
-  <button data-tab="progress"><span class="ic">📅</span><span data-lbl="tab_prog">تقدّمي</span></button>
+  <button data-tab="lesson"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 3v15"/></svg></span><span data-lbl="tab_lesson">الدرس</span></button>
+  <button data-tab="ex"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></span><span data-lbl="tab_ex">تمارين</span></button>
+  <button data-tab="write"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></span><span data-lbl="tab_write">كتابة</span></button>
+  <button data-tab="chat"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></span><span data-lbl="tab_chat">كلام</span></button>
+  <button data-tab="progress"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></span><span data-lbl="tab_prog">تقدّمي</span></button>
 </nav>
 <div class="toast" id="toast"></div>
 <script src="50-data.js"></script>
@@ -165,5 +169,27 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 <script src="49-correct.js"></script>
 <script src="51-chat.js"></script>
 <script src="48-app.js"></script>
+
+<script>
+(function () {
+  var FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 3.2-1.6 4.4-2.9 6.2C7.8 10 7 11.4 7 13.2 7 16.4 9.3 19 12.2 19c3 0 5.3-2.5 5.3-5.7 0-2.2-1-3.6-2.2-5-.3 1-1 1.7-1.9 2 .4-2.6-.2-5.2-1.4-8.3z"/></svg>';
+  function fixChip() {
+    var c = document.getElementById('streakChip');
+    if (!c) return;
+    if (c.getAttribute('data-svg') === '1' && c.textContent.indexOf('\uD83D\uDD25') < 0) return;
+    var n = (c.textContent || '').replace(/[^0-9]/g, '');
+    c.setAttribute('data-svg', '1');
+    c.innerHTML = FLAME + '<span>' + n + '</span>';
+  }
+  function start() {
+    var c = document.getElementById('streakChip');
+    if (!c) return;
+    new MutationObserver(fixChip).observe(c, { childList: true, characterData: true, subtree: true });
+    fixChip();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
 </body>
 </html>
