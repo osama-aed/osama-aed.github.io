@@ -4,8 +4,8 @@ window.CHAT = [
     id: "interview", ar: "مقابلة شغل كول سنتر", en: "Job interview",
     turns: [
       { q: "Tell me a little about yourself.",
-        keys: ["name", "study", "student", "work", "experience", "pharmacy", "english"],
-        model: "My name is Osama. I'm a final-year information systems student, and I work in a pharmacy. I'm improving my English to work as a call center agent." },
+        keys: ["name", "work", "job", "experience", "english", "learn", "service"],
+        model: "My name is Ahmed. I work in customer service, and I'm improving my English to work as a call center agent." },
       { q: "Why do you want to work in a call center?",
         keys: ["people", "help", "customer", "communicate", "english", "experience", "learn"],
         model: "I enjoy talking to people, and I'm good at solving problems. I want to use my English every day and grow in customer service." },
@@ -45,19 +45,19 @@ window.CHAT = [
     turns: [
       { q: "Hi! Nice to meet you. What's your name?",
         keys: ["name", "nice to meet", "call me"],
-        model: "Hi, nice to meet you too. My name is Osama, but you can call me Sam." },
+        model: "Hi, nice to meet you too. My name is Ahmed, and I'm happy to be here." },
       { q: "What do you do?",
-        keys: ["student", "work", "study", "pharmacy", "university", "information systems"],
-        model: "I'm a final-year student, and I work in a pharmacy in the evenings." },
+        keys: ["work", "study", "job", "office", "customer", "evening", "college"],
+        model: "I work in customer service, and I study in the evenings." },
       { q: "What do you like to do in your free time?",
         keys: ["gym", "read", "football", "watch", "learn", "english", "friends"],
-        model: "I go to the gym, I read a little every day, and I watch football with my friends." },
+        model: "I like football, I read a little every day, and I spend time with my friends." },
       { q: "How long have you been learning English?",
         keys: ["years", "since", "months", "school", "university", "every day"],
         model: "I've been learning English for years, but I started practising every day a few weeks ago." },
       { q: "What are your plans for next year?",
         keys: ["finish", "graduate", "job", "call center", "b2", "improve", "travel"],
-        model: "I'm going to finish my studies and start working in a call center, and I want to reach B2 in English." }
+        model: "I'm going to improve my English and start working in a call center. I want to reach B2 level." }
     ]
   },
   {
