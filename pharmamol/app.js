@@ -4,6 +4,7 @@
   var D = window.PM || { r: [], c: [], a: [], g: [], u: [] };
   var R = D.r, CO = D.c, AC = D.a, CL = D.g, US = D.u;
 
+  var WEB_VER = '3.6';
   var LANG = 'ar';
   var LIMIT = 40;
   var idxName = null;
@@ -45,6 +46,8 @@
       more: 'المزيد',
       langBtn: 'EN',
       loading: 'بيحمّل الداتا...',
+      webv: 'نسخة الويب',
+      disc: 'الأسعار استرشادية فقط وليست إلزامية على الصيدلية · راجع الصيدلي قبل الشراء',
       total: 'دواء',
       prepping: 'بجهّز البحث...'
     },
@@ -76,6 +79,8 @@
       more: 'More',
       langBtn: 'ع',
       loading: 'Loading data...',
+      webv: 'Web version',
+      disc: 'Prices are indicative only · always confirm with the pharmacist',
       total: 'medicines',
       prepping: 'Preparing search...'
     }
@@ -490,8 +495,29 @@
     el('sub').innerHTML = t.tag + ' &middot; ' + fmt(R.length) + ' ' + t.total;
     el('q').placeholder = t.ph;
     el('lang').innerHTML = t.langBtn;
+    if (el('foot')) {
+      el('foot').innerHTML = t.webv + ' ' + WEB_VER + ' &middot; ' + t.lastRev + '<br>' + t.disc;
+    }
     if (el('detail').style.display !== 'none' && curRow >= 0) { openDetail(curRow); }
     else { renderList(); }
+  }
+
+  function checkUpdate() {
+    try {
+      var x = new XMLHttpRequest();
+      x.open('GET', 'version.json?t=' + (new Date()).getTime(), true);
+      x.onreadystatechange = function () {
+        if (x.readyState !== 4 || x.status !== 200) { return; }
+        var j = null;
+        try { j = JSON.parse(x.responseText); } catch (e) { return; }
+        if (!j || !j.version) { return; }
+        if (String(j.version) === WEB_VER) { return; }
+        var q = '?v=' + encodeURIComponent(j.version);
+        if (window.location.search === q) { return; }
+        try { window.location.replace(window.location.pathname + q); } catch (e) {}
+      };
+      x.send(null);
+    } catch (e) {}
   }
 
   function init() {
@@ -507,6 +533,8 @@
     };
     el('q').onchange = function () { LIMIT = 40; renderList(); };
     setLang(LANG);
+    checkUpdate();
+    setInterval(checkUpdate, 1800000);
   }
 
   if (document.readyState === 'complete' || document.readyState === 'interactive') {
