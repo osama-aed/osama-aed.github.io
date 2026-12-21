@@ -1,0 +1,75 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PharmaMol 2.9 update-check test</title>
+<style>body{font:16px system-ui;margin:0;padding:18px;background:#f4f7fb;color:#123}h1{font-size:18px}p{margin:8px 0}</style></head>
+<body><h1>اختبار زر التحقق من التحديثات (2.8 مقابل version.json 2.9)</h1>
+<p>هذه صفحة اختبار صغيرة: نفس السكربت المحقون في تطبيق 2.9، والنسخة الحالية فيها 2.8 عشان يظهر مسار النسخة الجديدة.</p>
+<p>تفريغ النواقص</p>
+<script>(function(){
+  var CURRENT="2.8";
+  var VURL="https://osama-aed.github.io/pharmamol/version.json";
+  var btn=document.createElement('button');
+  btn.style.cssText='position:fixed;left:14px;bottom:96px;z-index:99998;display:none;padding:12px 16px;border:0;border-radius:16px;background:#1565c0;color:#fff;font:700 15px system-ui,-apple-system,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.28)';
+  btn.textContent='🔄 تحقق من التحديثات';
+  var latest=null, busy=false, checked=false;
+  function show(msg){
+    var ov=document.createElement('div');
+    ov.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px;direction:rtl';
+    var card=document.createElement('div');
+    card.style.cssText='background:#fff;border-radius:20px;padding:20px;max-width:420px;width:100%;font:15px system-ui,-apple-system,sans-serif;color:#123;text-align:right';
+    card.innerHTML=msg;
+    var close=document.createElement('button');
+    close.textContent='تم';
+    close.style.cssText='margin-top:14px;width:100%;padding:12px;border:0;border-radius:14px;background:#1565c0;color:#fff;font:700 15px system-ui';
+    close.onclick=function(){ov.remove();};
+    card.appendChild(close);
+    ov.appendChild(card);
+    ov.onclick=function(e){ if(e.target===ov) ov.remove(); };
+    document.body.appendChild(ov);
+    return card;
+  }
+  function check(cb){
+    if(busy) return; busy=true;
+    fetch(VURL,{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      latest=j; checked=true; busy=false;
+      if(cb) cb(null,j);
+    }).catch(function(e){ busy=false; if(cb) cb(e,null); });
+  }
+  function paint(){
+    if(!checked || !latest) { btn.textContent='🔄 تحقق من التحديثات'; btn.style.background='#1565c0'; return; }
+    if(latest.version && latest.version!==CURRENT){
+      btn.textContent='🔄 فيه نسخة جديدة '+latest.version;
+      btn.style.background='#e07b00';
+    } else {
+      btn.textContent='🔄 أنت على أحدث نسخة ('+CURRENT+')';
+      btn.style.background='#2e7d32';
+    }
+  }
+  function openPanel(){
+    if(!latest){ show('<b>مش قادر أتصل بالإنترنت دلوقتي.</b><br>جرّب تاني بعد شوية.'); return; }
+    if(latest.version===CURRENT){ show('<b>أنت على أحدث نسخة ('+CURRENT+').</b><br>مفيش تحديث متاح.'); return; }
+    var card=show('<b>فيه نسخة جديدة: '+latest.version+'</b><br><span style="color:#555">نسختك الحالية '+CURRENT+'</span><br><br>انسخ اللينك ده وافتحه في المتصفح عشان تحمّل النسخة الجديدة:<br>');
+    var inp=document.createElement('input');
+    inp.value=latest.apk; inp.readOnly=true;
+    inp.style.cssText='width:100%;margin-top:8px;padding:10px;border:1px solid #ccd;border-radius:10px;font:13px system-ui;direction:ltr;text-align:left';
+    card.insertBefore(inp,card.lastChild);
+    var cp=document.createElement('button');
+    cp.textContent='نسخ اللينك';
+    cp.style.cssText='margin-top:10px;width:100%;padding:12px;border:0;border-radius:14px;background:#2e7d32;color:#fff;font:700 15px system-ui';
+    cp.onclick=function(){ inp.select(); try{ document.execCommand('copy'); cp.textContent='اتنسخ ✓'; }catch(e){ cp.textContent='اضغط مطولاً على اللينك وانسخه'; } };
+    card.insertBefore(cp,card.lastChild);
+  }
+  btn.onclick=function(){
+    if(latest){ openPanel(); return; }
+    btn.textContent='... جاري التحقق';
+    check(function(err,j){ paint(); if(!err) openPanel(); else show('<b>مش قادر أتصل بالإنترنت دلوقتي.</b>'); });
+  };
+  function mount(){
+    if(!document.body.contains(btn)) document.body.appendChild(btn);
+    var onSettings=document.body.innerText.indexOf('تفريغ النواقص')>=0;
+    btn.style.display=onSettings?'block':'none';
+    if(onSettings && !checked) { check(function(){ paint(); }); }
+  }
+  document.body.appendChild(btn);
+  setInterval(mount,700);
+  setTimeout(function(){ check(function(){ paint(); }); },1500);
+})();
+</script></body></html>
