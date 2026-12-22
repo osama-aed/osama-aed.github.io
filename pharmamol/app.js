@@ -4,7 +4,7 @@
   var D = window.PM || { r: [], c: [], a: [], g: [], u: [] };
   var R = D.r, CO = D.c, AC = D.a, CL = D.g, US = D.u;
 
-  var WEB_VER = '3.6';
+  var WEB_VER = '3.7';
   var LANG = 'ar';
   var LIMIT = 40;
   var idxName = null;
